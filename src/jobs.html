@@ -27,7 +27,7 @@
   </header>
 
   <main class="jobs" id="main">
-    <div class="jobs__header">
+    <div class="jobs__header anim-fade-in">
       <h1 class="jobs__title" data-i18n="jobs.title">Jobs</h1>
       <p class="jobs__count" role="status"><span class="jobs__count-value">120</span> <span data-i18n="jobs.results">results</span></p>
     </div>
@@ -58,7 +58,7 @@
           <details class="more-filters">
             <summary class="more-filters__toggle" data-i18n="jobs.filters.more">More filters</summary>
 
-            <div class="more-filters__panel">
+            <div class="more-filters__panel anim-slide-down">
               <fieldset class="more-filters__group">
                 <legend class="more-filters__legend" data-i18n="jobs.filters.stack">Stack</legend>
                 <label class="chip"><input class="chip__input" type="checkbox" name="stack" value="React"> <span class="chip__text">React</span></label>
@@ -111,9 +111,9 @@
 
     <section class="results" aria-labelledby="results-title">
       <h2 class="hidden" id="results-title" data-i18n="jobs.resultsTitle">Job results</h2>
-      <ul class="job-list job-list--grid">
+      <ul class="job-list job-list--grid anim-stagger">
         <% jobs.forEach((job) => { %>
-        <li class="job-list__item"><%- include("partials/job-card", { job, company: companyByName[job.company] }) %></li>
+        <li class="job-list__item anim-slide-up"><%- include("partials/job-card", { job, company: companyByName[job.company] }) %></li>
         <% }); %>
       </ul>
 

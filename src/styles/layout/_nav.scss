@@ -1,0 +1,31 @@
+@use "../abstracts" as *;
+
+$_link-min-widths: (
+  "base": 64px,
+  "md": 80px,
+);
+
+.nav {
+  &__list {
+    display: flex;
+    gap: space(2);
+  }
+
+  &__link {
+    @include button-size("sm");
+    @include button-variant(null, "accent");
+
+    display: inline-block;
+    border: $border-width solid;
+    text-align: center;
+    text-decoration: none;
+
+    @include each-breakpoint($_link-min-widths) using ($width) {
+      min-width: rem($width);
+    }
+
+    &--active {
+      @include button-variant("accent", "on-accent", "sm");
+    }
+  }
+}

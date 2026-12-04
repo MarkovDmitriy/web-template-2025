@@ -1,0 +1,46 @@
+@use "../abstracts" as *;
+
+.button {
+  @include button-size("md");
+  @include button-variant("accent", "on-accent");
+  @include transition(transform);
+
+  display: inline-flex;
+  gap: space(2.5);
+  align-items: center;
+  justify-content: center;
+  border: $border-width solid transparent;
+  font-weight: font-weight("regular");
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+
+  &:active {
+    transform: translateY(1px);
+  }
+
+  &--sm {
+    @include button-size("sm");
+  }
+
+  &--lg {
+    @include button-size("lg");
+  }
+
+  &--outline {
+    @include button-variant(null, "accent");
+  }
+
+  &--danger {
+    @include button-variant("danger", "on-accent");
+  }
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    @include button-variant("disabled", "on-accent");
+
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}

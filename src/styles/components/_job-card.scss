@@ -1,0 +1,139 @@
+@use "../abstracts" as *;
+
+.job-card {
+  @include surface;
+  @include logo-size("sm");
+  @include transition(border-color, box-shadow, transform);
+
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    "logo title"
+    "logo meta"
+    "tags tags"
+    "footer footer";
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: space(3);
+  height: 100%;
+  padding: space(4);
+
+  &:hover {
+    border-color: color("accent-decor");
+    box-shadow: shadow("sm");
+    transform: translateY(-2px);
+  }
+
+  &:has(.job-card__link:focus-visible) {
+    outline: $border-width-strong solid color("focus");
+    outline-offset: $focus-offset;
+  }
+
+  &__logo {
+    grid-area: logo;
+  }
+
+  &__body {
+    display: contents;
+  }
+
+  &__body > [itemscope] {
+    display: none;
+  }
+
+  &__title {
+    @include text-style("base", "bold");
+
+    grid-area: title;
+    align-self: end;
+  }
+
+  &__link {
+    @include stretched-link;
+
+    color: color("text");
+    text-decoration: none;
+
+    &:hover {
+      color: color("text");
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &__meta {
+    @include text-style("sm");
+
+    grid-area: meta;
+    margin-top: space(0.5);
+    color: color("text-muted");
+  }
+
+  &__tags {
+    @include cluster(2);
+
+    grid-area: tags;
+    margin-top: space(3);
+  }
+
+  &__footer {
+    display: flex;
+    grid-area: footer;
+    gap: space(2);
+    align-items: center;
+    justify-content: space-between;
+    margin-top: space(3);
+    padding-top: space(3);
+    border-top: $border-width solid color("border");
+  }
+
+  &__salary {
+    @include text-style("sm", "medium");
+  }
+
+  &__posted {
+    @include text-style("xs");
+
+    color: color("text-muted");
+  }
+
+  @include query-up($card-wide-min) {
+    @include logo-size("md");
+
+    grid-template-areas:
+      "logo title footer"
+      "logo meta footer"
+      "logo tags footer";
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: space(4);
+    padding: space(5);
+
+    &__logo {
+      align-self: center;
+    }
+
+    &__title {
+      @include text-style("md", "bold");
+    }
+
+    &__meta,
+    &__tags {
+      margin-top: space(1.5);
+    }
+
+    &__footer {
+      flex-direction: column;
+      gap: space(1);
+      align-items: flex-end;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+
+    &__salary {
+      @include text-style("base", "medium");
+    }
+  }
+}

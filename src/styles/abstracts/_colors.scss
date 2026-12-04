@@ -1,0 +1,46 @@
+@use "sass:map";
+@use "variables" as v;
+@use "functions" as f;
+
+$_decor: f.palette("main-light");
+
+$_accent: f.shade($_decor, 30%);
+
+$_danger: f.palette("danger");
+
+$colors: (
+  "page": f.palette("background"),
+  "surface": f.palette("white"),
+  "surface-soft": f.palette("soft-green"),
+  "surface-dark": f.palette("main-dark"),
+
+  "text": f.palette("text-default"),
+  "text-muted": f.palette("gray"),
+  "text-placeholder": f.palette("text-placeholder"),
+  "text-on-dark": f.palette("white"),
+  "text-on-dark-muted": f.palette("border-subtle"),
+
+  "accent": $_accent,
+  "accent-hover": f.shade($_accent, 15%),
+  "accent-decor": $_decor,
+  "on-accent": f.palette("background"),
+  "accent-strong": f.palette("main-dark"),
+  "on-accent-strong": f.palette("white"),
+
+  "border": f.palette("border-subtle"),
+  "border-input": f.shade(f.palette("border-input"), 10%),
+
+  "danger": $_danger,
+  "disabled": f.palette("disabled"),
+  "focus": f.palette("main-dark"),
+  "ring-accent": f.alpha($_decor, v.$ring-alpha),
+  "ring-danger": f.alpha($_danger, v.$ring-alpha),
+);
+
+@function color($role) {
+  @if not map.has-key($colors, $role) {
+    @error "Unknown colour role `#{$role}`. Expected one of: #{map.keys($colors)}.";
+  }
+
+  @return var(--color-#{$role});
+}

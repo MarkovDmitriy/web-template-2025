@@ -1,10 +1,11 @@
-// Main SCSS entry
-@use "abstracts/variables";
-@use "abstracts/functions";
-@use "abstracts/mixins";
+@use "vendors";
+@use "themes/default";
+@use "base/fonts";
 @use "base/reset";
 @use "base/typography";
-@use "layout/grid";
-@use "layout/header";
-@use "layout/footer";
-@use "pages/home";
+@use "base/animations";
+@use "base/utilities";
+@use "base/print";
+@use "layout";
+@use "components";
+@use "pages";

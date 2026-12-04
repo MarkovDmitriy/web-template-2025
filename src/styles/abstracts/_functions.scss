@@ -1,6 +1,81 @@
-// _functions.scss
+@use "sass:color";
+@use "sass:map";
 @use "sass:math";
+@use "sass:meta";
+@use "variables" as v;
 
-@function rem($px, $base: 16) {
-  @return math.div($px, $base) * 1rem;
+$base-font-size: 16px;
+
+@function token($map, $key, $name: "token") {
+  @if not map.has-key($map, $key) {
+    @error "Unknown #{$name} `#{$key}`. Expected one of: #{map.keys($map)}.";
+  }
+
+  @return map.get($map, $key);
+}
+
+@function rem($px) {
+  @if meta.type-of($px) != "number" {
+    @error "rem() expects a number, got `#{$px}`.";
+  }
+
+  @if math.is-unitless($px) {
+    $px: $px * 1px;
+  }
+
+  @return math.div($px, $base-font-size) * 1rem;
+}
+
+@function space($step) {
+  @if math.round($step * 4) != $step * 4 {
+    @error "space() takes steps of 0.25 (1px), got `#{$step}`.";
+  }
+
+  @return rem($step * v.$space-unit);
+}
+
+@function font-size($key) {
+  @return rem(token(v.$font-sizes, $key, "font size"));
+}
+
+@function font-weight($key) {
+  @return token(v.$font-weights, $key, "font weight");
+}
+
+@function line-height($key) {
+  @return token(v.$line-heights, $key, "line height");
+}
+
+@function radius($key) {
+  $value: token(v.$radii, $key, "radius");
+
+  @return if(sass($key == "full"): $value; else: rem($value));
+}
+
+@function duration($key) {
+  @return token(v.$durations, $key, "duration");
+}
+
+@function z($layer) {
+  @return token(v.$z-layers, $layer, "z-index layer");
+}
+
+@function breakpoint($key) {
+  @return token(v.$breakpoints, $key, "breakpoint");
+}
+
+@function palette($key) {
+  @return token(v.$palette, $key, "palette colour");
+}
+
+@function shade($c, $amount) {
+  @return color.mix(black, $c, $amount);
+}
+
+@function alpha($c, $amount) {
+  @return color.change($c, $alpha: math.div($amount, 100%));
+}
+
+@function shadow($key) {
+  @return token(v.$shadows, $key, "shadow") alpha(palette("black"), v.$shadow-alpha);
 }

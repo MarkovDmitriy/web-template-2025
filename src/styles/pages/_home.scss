@@ -1,23 +1,183 @@
-// _home.scss
-@use "../abstracts/mixins" as *;
+@use "../abstracts" as *;
 
-.home {
-  @include container();
-  padding-block: 24px;
+$_search-max: 640px;
+$_more-min: 200px;
+$_step-badge: 24px;
+$_tile-gutter: 12px;
 
-  &__title { margin-bottom: 16px; }
-  &__grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 12px;
-    @include respond(md) { grid-template-columns: repeat(2, 1fr); }
-    @include respond(lg) { grid-template-columns: repeat(3, 1fr); }
+.intro {
+  @include stack(5, center);
+
+  text-align: center;
+
+  &__search {
+    width: 100%;
+
+    @include media-up(lg) {
+      max-width: rem($_search-max);
+    }
   }
 }
 
-.card {
-  padding: 16px;
-  border: 1px solid rgba(255,255,255,.08);
-  border-radius: 8px;
-  background: rgba(255,255,255,.02);
+.stats {
+  @include surface;
+
+  &__list {
+    @include grid(3);
+
+    padding: space(4);
+  }
+
+  &__item {
+    @include stack($align: center);
+  }
+
+  &__value {
+    @include text-style("lg", "bold");
+  }
+
+  &__label {
+    @include text-style("sm");
+
+    color: color("text-muted");
+  }
+}
+
+.latest-jobs,
+.companies {
+  @include stack(3);
+}
+
+.latest-jobs {
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__all {
+    @include text-style("sm", "medium");
+
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  &__more {
+    @include media-up(md) {
+      align-self: center;
+      min-width: rem($_more-min);
+    }
+  }
+}
+
+.companies {
+  &__list {
+    @include row(("base": $_tile-gutter));
+  }
+
+  &__item {
+    @include col(("base": 6, "md": 4, "lg": 2));
+  }
+}
+
+.how-it-works {
+  @include surface;
+  @include stack(4);
+
+  padding: space(5);
+
+  &__title {
+    @include text-style("md", "bold");
+  }
+
+  &__steps {
+    display: grid;
+    gap: space(4);
+    counter-reset: step;
+
+    @include media-up(md) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  &__step {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: space(3);
+    align-items: center;
+    counter-increment: step;
+
+    &::before {
+      @include text-style("sm", "medium");
+
+      content: counter(step);
+      display: grid;
+      grid-row: span 2;
+      place-items: center;
+      width: rem($_step-badge);
+      height: rem($_step-badge);
+      border-radius: radius("full");
+      background: color("accent");
+      color: color("on-accent-strong");
+    }
+  }
+
+  &__step-title {
+    @include text-style("base");
+  }
+
+  &__step-text {
+    @include text-style("sm");
+
+    color: color("text-muted");
+  }
+}
+
+.cta {
+  display: grid;
+  gap: space(1);
+  padding: space(5);
+  border-radius: radius("xl");
+  background: color("surface-dark");
+  color: color("text-on-dark");
+
+  &__title {
+    @include text-style("lg", "bold");
+  }
+
+  &__text {
+    @include text-style("sm");
+
+    color: color("text-on-dark-muted");
+  }
+
+  &__button {
+    margin-top: space(3);
+  }
+
+  @include media-up(md) {
+    grid-template-areas:
+      "title button"
+      "text button";
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: space(6);
+    align-items: center;
+    padding: space(6) space(8);
+
+    &__title {
+      grid-area: title;
+    }
+
+    &__text {
+      grid-area: text;
+    }
+
+    &__button {
+      grid-area: button;
+      margin-top: 0;
+    }
+  }
 }

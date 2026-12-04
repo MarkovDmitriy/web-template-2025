@@ -61,19 +61,19 @@
       <fieldset class="apply-form__group">
         <legend class="hidden" data-i18n="apply.contactLegend">Contact details</legend>
 
-        <div class="field">
+        <div class="field apply-form__field">
           <label class="field__label" for="name"><span data-i18n="apply.name">Full name</span> <span aria-hidden="true">*</span></label>
           <input class="input field__input" id="name" name="name" type="text" required minlength="2" maxlength="60" autocomplete="name" placeholder="Your full name" data-i18n-placeholder="apply.namePlaceholder" aria-describedby="name-error">
           <p class="field__error" id="name-error" data-i18n="apply.nameError">Enter your name</p>
         </div>
 
-        <div class="field">
+        <div class="field apply-form__field">
           <label class="field__label" for="email"><span data-i18n="apply.email">Email</span> <span aria-hidden="true">*</span></label>
           <input class="input field__input" id="email" name="email" type="email" required maxlength="100" autocomplete="email" placeholder="name@mail.com" aria-describedby="email-error">
           <p class="field__error" id="email-error" data-i18n="apply.emailError">Enter a valid email, e.g. name@mail.com</p>
         </div>
 
-        <div class="field">
+        <div class="field apply-form__field">
           <label class="field__label" for="phone"><span data-i18n="apply.phone">Phone</span> <span data-i18n="apply.optional">(optional)</span></label>
           <input class="input field__input" id="phone" name="phone" type="tel" pattern="\+?[0-9 \(\)\-]{7,20}" maxlength="20" autocomplete="tel" placeholder="+380 ..." aria-describedby="phone-error">
           <p class="field__error" id="phone-error" data-i18n="apply.phoneError">Enter a phone number, e.g. +380 50 123 45 67</p>
@@ -83,26 +83,26 @@
       <fieldset class="apply-form__group">
         <legend class="hidden" data-i18n="apply.applicationLegend">Application</legend>
 
-        <div class="field">
+        <div class="field apply-form__field">
           <label class="field__label" for="portfolio" data-i18n="apply.portfolio">Portfolio / LinkedIn / GitHub</label>
           <input class="input field__input" id="portfolio" name="portfolio" type="url" maxlength="200" autocomplete="url" placeholder="https://" aria-describedby="portfolio-error">
           <p class="field__error" id="portfolio-error" data-i18n="apply.urlError">Enter a link starting with https://</p>
         </div>
 
-        <div class="field">
+        <div class="field apply-form__field apply-form__field--full">
           <label class="field__label" for="cv"><span data-i18n="apply.cv">CV link</span> <span aria-hidden="true">*</span></label>
           <input class="input field__input" id="cv" name="cvLink" type="url" required maxlength="200" placeholder="https://" aria-describedby="cv-hint cv-error">
           <p class="field__hint" id="cv-hint" data-i18n="apply.cvHint">Google Drive, Dropbox or a PDF link</p>
           <p class="field__error" id="cv-error" data-i18n="apply.cvError">Add a link to your CV</p>
         </div>
 
-        <div class="field">
+        <div class="field apply-form__field apply-form__field--full">
           <label class="field__label" for="cover-letter" data-i18n="apply.coverLetter">Cover letter</label>
           <textarea class="input field__input field__input--textarea" id="cover-letter" name="coverLetter" rows="5" maxlength="2000" placeholder="Tell us why you are a good fit..." data-i18n-placeholder="apply.coverLetterPlaceholder"></textarea>
         </div>
       </fieldset>
 
-      <div class="field field--checkbox">
+      <div class="field field--checkbox apply-form__field apply-form__field--full">
         <input class="checkbox field__checkbox" id="consent" name="consent" type="checkbox" value="1" required aria-describedby="consent-error">
         <label class="field__label" for="consent"><span data-i18n="apply.consent">I agree to the processing of my personal data</span> <span aria-hidden="true">*</span></label>
         <p class="field__error" id="consent-error" data-i18n="apply.consentError">Please confirm to continue</p>

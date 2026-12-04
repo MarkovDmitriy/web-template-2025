@@ -128,7 +128,7 @@
 
       <section class="job__section" id="overview" aria-labelledby="overview-title">
         <h2 class="job__section-title" id="overview-title" data-i18n="details.overview">Overview</h2>
-        <div itemprop="description">
+        <div class="job__description" itemprop="description">
           <p>Nova Labs is building a collaborative analytics tool for small product teams. As a frontend developer you will own the main dashboard: from component architecture to performance and accessibility.</p>
           <p>You will work closely with a designer and two backend engineers, ship features every week and take part in planning and code review.</p>
         </div>
@@ -137,21 +137,21 @@
       <section class="job__section" id="requirements" aria-labelledby="requirements-title">
         <h2 class="job__section-title" id="requirements-title" data-i18n="details.requirements">Requirements</h2>
         <ul class="job__list" itemprop="qualifications">
-          <li>3+ years of commercial React experience</li>
-          <li>TypeScript and modern tooling</li>
-          <li>Experience with REST / GraphQL APIs</li>
-          <li>Comfortable with code review and tests</li>
-          <li>English B1 or higher</li>
+          <li class="job__requirement">3+ years of commercial React experience</li>
+          <li class="job__requirement">TypeScript and modern tooling</li>
+          <li class="job__requirement">Experience with REST / GraphQL APIs</li>
+          <li class="job__requirement">Comfortable with code review and tests</li>
+          <li class="job__requirement">English B1 or higher</li>
         </ul>
       </section>
 
       <section class="job__section" id="benefits" aria-labelledby="benefits-title">
         <h2 class="job__section-title" id="benefits-title" data-i18n="details.benefits">Benefits</h2>
         <ul class="job__benefits" itemprop="jobBenefits">
-          <li class="tag">Remote-first</li>
-          <li class="tag">Flexible hours</li>
-          <li class="tag">Equity</li>
-          <li class="tag">Learning budget</li>
+          <li class="job__benefit">Remote-first</li>
+          <li class="job__benefit">Flexible hours</li>
+          <li class="job__benefit">Equity</li>
+          <li class="job__benefit">Learning budget</li>
         </ul>
       </section>
 
@@ -168,19 +168,19 @@
 
     <section class="similar-jobs" id="similar" aria-labelledby="similar-title">
       <h2 class="similar-jobs__title" id="similar-title" data-i18n="details.similar">Similar jobs</h2>
-      <ul class="job-list job-list--grid">
+      <ul class="job-list job-list--grid job-list--pair anim-stagger">
         <% similarJobs.forEach((similar) => { %>
-        <li class="job-list__item"><%- include("partials/job-card", { job: similar, company: companyByName[similar.company] }) %></li>
+        <li class="job-list__item anim-slide-up"><%- include("partials/job-card", { job: similar, company: companyByName[similar.company] }) %></li>
         <% }); %>
       </ul>
     </section>
-
-    <div class="apply-bar">
-      <p class="apply-bar__salary"><%= salary %></p>
-      <p class="apply-bar__meta"><span data-i18n="details.perMonth">per month</span> · <%= job.workType %></p>
-      <a class="button button--primary apply-bar__button" href="apply.html" data-i18n="details.applyNow">Apply now</a>
-    </div>
   </main>
+
+  <aside class="apply-bar" aria-label="Apply for this job" data-i18n-aria-label="details.applyBar">
+    <p class="apply-bar__salary"><%= salary %></p>
+    <p class="apply-bar__meta"><span data-i18n="details.perMonth">per month</span> · <%= job.workType %></p>
+    <a class="button button--primary apply-bar__button" href="apply.html" data-i18n="details.applyNow">Apply now</a>
+  </aside>
 
   <%- include("partials/footer") %>
 </body>

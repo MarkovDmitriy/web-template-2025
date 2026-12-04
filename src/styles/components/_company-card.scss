@@ -1,0 +1,41 @@
+@use "../abstracts" as *;
+
+.company-card {
+  @include surface;
+  @include logo-size("md");
+
+  display: grid;
+  grid-template-areas:
+    "logo name"
+    "logo meta"
+    "text text";
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: space(3);
+  padding: space(4);
+
+  &__logo {
+    grid-area: logo;
+  }
+
+  &__name {
+    @include text-style("md", "bold");
+
+    grid-area: name;
+    align-self: end;
+  }
+
+  &__meta {
+    @include text-style("sm");
+
+    grid-area: meta;
+    margin-top: space(0.5);
+    color: color("text-muted");
+  }
+
+  &__text {
+    @include text-style("sm", "regular", "base");
+
+    grid-area: text;
+    margin-top: space(4);
+  }
+}

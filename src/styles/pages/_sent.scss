@@ -1,0 +1,79 @@
+@use "../abstracts" as *;
+
+$_card-max: 560px;
+$_icon-size: 60px;
+
+.success-card {
+  @include surface;
+  @include animate(appear);
+  @include stack(2, center);
+
+  align-self: center;
+  width: 100%;
+  padding: space(4);
+  text-align: center;
+
+  &__icon {
+    display: grid;
+    place-items: center;
+    width: rem($_icon-size);
+    height: rem($_icon-size);
+    border-radius: radius("full");
+    background: color("accent-decor");
+    color: color("on-accent-strong");
+    font-size: rem($_icon-size * 0.5);
+    font-weight: font-weight("medium");
+  }
+
+  &__text {
+    @include text-style("sm");
+
+    color: color("text-muted");
+  }
+
+  &__details {
+    align-self: stretch;
+    margin-top: space(4);
+  }
+
+  &__row {
+    @include key-value-row;
+
+    &:not(:last-child) {
+      border-bottom: $border-width solid color("border");
+    }
+  }
+
+  &__term {
+    @include text-style("sm");
+
+    color: color("text-muted");
+  }
+
+  &__value {
+    @include text-style("sm", "medium");
+
+    text-align: right;
+  }
+
+  &__actions {
+    @include stack(3);
+
+    align-self: stretch;
+    margin-top: space(4);
+  }
+
+  @include media-up(md) {
+    max-width: rem($_card-max);
+    padding: space(6);
+
+    &__actions {
+      flex-direction: row;
+      justify-content: center;
+    }
+
+    &__actions > .button {
+      flex: 1;
+    }
+  }
+}

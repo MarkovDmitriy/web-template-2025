@@ -1,0 +1,49 @@
+@use "../abstracts" as *;
+
+.field {
+  @include stack(1.5);
+
+  &__label {
+    @include text-style("sm", "medium");
+  }
+
+  &__hint {
+    @include text-style("xs");
+
+    color: color("text-muted");
+  }
+
+  &__error {
+    @include text-style("xs");
+    @include animate(slide-down, "fast");
+
+    display: none;
+    color: color("danger");
+  }
+
+  &__input:user-invalid ~ &__error,
+  &__checkbox:user-invalid ~ &__error {
+    display: block;
+  }
+
+  &--checkbox {
+    flex-flow: row wrap;
+    gap: space(1.5) space(2.5);
+    align-items: center;
+  }
+
+  &--checkbox &__label {
+    @include text-style("sm");
+
+    flex: 1;
+    cursor: pointer;
+  }
+
+  &__checkbox:user-invalid + &__label {
+    color: color("danger");
+  }
+
+  &--checkbox &__error {
+    flex-basis: 100%;
+  }
+}

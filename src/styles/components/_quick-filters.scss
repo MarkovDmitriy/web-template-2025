@@ -1,0 +1,11 @@
+@use "../abstracts" as *;
+
+.quick-filters {
+  &__list {
+    @include cluster(2, $justify: center);
+  }
+
+  &__link {
+    @include chip-look;
+  }
+}

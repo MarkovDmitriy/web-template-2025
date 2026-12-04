@@ -1,0 +1,44 @@
+@use "../abstracts" as *;
+
+$_chevron-size: 5px;
+
+.input {
+  @include text-style("sm");
+  @include transition(border-color, box-shadow);
+
+  width: 100%;
+  min-height: rem($control-height);
+  padding: 0 space(3.5);
+  border: $border-width solid color("border-input");
+  border-radius: radius("md");
+  background-color: color("surface");
+  color: color("text");
+
+  &:focus-visible {
+    @include field-ring("accent");
+  }
+
+  &:user-invalid {
+    @include field-ring("danger");
+  }
+
+  &:is(select) {
+    padding-right: space(9);
+    background-image:
+      linear-gradient(45deg, transparent 50%, color("text-muted") 50%),
+      linear-gradient(135deg, color("text-muted") 50%, transparent 50%);
+    background-repeat: no-repeat;
+    background-position:
+      right space(4.5) center,
+      right space(3.25) center;
+    background-size: rem($_chevron-size) rem($_chevron-size);
+    appearance: none;
+    cursor: pointer;
+  }
+
+  &:is(textarea) {
+    min-height: rem($control-height * 2.75);
+    padding-block: space(3);
+    resize: vertical;
+  }
+}

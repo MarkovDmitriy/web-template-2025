@@ -1,14 +1,124 @@
-// _variables.scss
-$u-space-1: 4px;
-$u-space-2: 8px;
-$u-space-3: 12px;
-$u-space-4: 16px;
-$u-space-5: 24px;
+$palette: (
+  "background": #edffec,
+  "gray": #415556,
+  "main-dark": #183a37,
+  "main-light": #6da34d,
+  "danger": #c41e3d,
+  "border-subtle": #bcd3ba,
+  "border-input": #8ea59c,
+  "white": #fff,
+  "soft-green": #dff3dc,
+  "disabled": #96a89e,
+  "text-default": #04151f,
+  "text-placeholder": #7c8f8a,
+  "black": #000,
+);
 
-$u-font-base: 16px;
-$u-font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+$font-sizes: (
+  "xs": 12px,
+  "sm": 14px,
+  "base": 16px,
+  "md": 18px,
+  "lg": 24px,
+  "xl": 32px,
+);
 
-$u-color-bg: #0f172a;
-$u-color-text: #e2e8f0;
-$u-color-accent: #38bdf8;
-$u-color-muted: #94a3b8;
+$font-family: Roboto, system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+$font-weights: (
+  "regular": 400,
+  "medium": 500,
+  "bold": 700,
+);
+
+$line-heights: (
+  "tight": 1.2,
+  "base": 1.5,
+);
+
+$radii: (
+  "xs": 2px,
+  "sm": 4px,
+  "md": 6px,
+  "lg": 8px,
+  "xl": 12px,
+  "full": 9999px,
+);
+
+$space-unit: 4px;
+
+$space-steps: (0, 1, 2, 3, 4, 5, 6, 8, 10, 12);
+
+$breakpoints: (
+  "md": 768px,
+  "lg": 1280px,
+);
+
+$page-margins: (
+  "base": 16px,
+  "md": 32px,
+  "lg": 80px,
+);
+
+$container-max: 1120px;
+
+$gutters: (
+  "base": 12px,
+  "md": 16px,
+  "lg": 16px,
+);
+
+$grid-columns: 12;
+
+$button-sizes: (
+  "sm": (3px, 14px, "xs", "sm"),
+  "md": (8px, 24px, "base", "md"),
+  "lg": (5px, 28px, "md", "lg"),
+);
+
+$shadows: (
+  "sm": (0 2px 4px),
+  "md": (0 3px 4px),
+  "lg": (0 4px 4px),
+);
+
+$shadow-alpha: 25%;
+
+$ring-width: 3px;
+
+$focus-offset: 2px;
+
+$ring-alpha: 28%;
+
+$border-width: 1px;
+
+$border-width-strong: 2px;
+
+$border-width-control: 1.5px;
+
+$control-height: 44px;
+
+$checkbox-size: 18px;
+
+$logo-sizes: (
+  "sm": 40px,
+  "md": 48px,
+  "lg": 56px,
+  "xl": 64px,
+);
+
+$card-wide-min: 560px;
+
+$durations: (
+  "fast": 120ms,
+  "base": 200ms,
+  "slow": 320ms,
+);
+
+$easing: cubic-bezier(0.2, 0, 0, 1);
+
+$z-layers: (
+  "sticky": 10,
+  "header": 20,
+  "skip-link": 100,
+);

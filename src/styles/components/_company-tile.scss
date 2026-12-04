@@ -1,0 +1,21 @@
+@use "../abstracts" as *;
+
+.company-tile {
+  @include surface;
+  @include logo-size("md");
+  @include stack(2, center);
+
+  height: 100%;
+  padding: space(4);
+  text-align: center;
+
+  &__name {
+    @include text-style("base", "medium");
+  }
+
+  &__roles {
+    @include text-style("xs");
+
+    color: color("text-muted");
+  }
+}

@@ -1,0 +1,56 @@
+@use "../abstracts" as *;
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(space(2));
+  }
+}
+
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-1 * space(2)));
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+$_animations: (
+  "fade-in": "base",
+  "fade-out": "base",
+  "slide-up": "slow",
+  "slide-down": "slow",
+  "appear": "slow",
+);
+
+@each $name, $speed in $_animations {
+  .anim-#{$name} {
+    @include animate($name, $speed, $fill: if(sass($name == "fade-out"): forwards; else: backwards));
+  }
+}
+
+$_stagger-step: 40ms;
+
+@for $i from 1 through 6 {
+  .anim-stagger > :nth-child(#{$i}) {
+    animation-delay: $_stagger-step * ($i - 1);
+  }
+}

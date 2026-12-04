@@ -1,0 +1,15 @@
+$font-weights: (
+  400: "roboto-latin-400-normal",
+  500: "roboto-latin-500-normal",
+  700: "roboto-latin-700-normal",
+);
+
+@each $weight, $file in $font-weights {
+  @font-face {
+    font-family: Roboto;
+    font-style: normal;
+    font-weight: $weight;
+    font-display: swap;
+    src: url("../../assets/fonts/#{$file}.woff2") format("woff2");
+  }
+}

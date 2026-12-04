@@ -1,6 +1,52 @@
-// _typography.scss
-@use "../abstracts/functions" as *;
+@use "../abstracts" as *;
 
-h1 { font-size: rem(32); }
-h2 { font-size: rem(24); }
-p  { font-size: rem(16); line-height: 1.6; }
+$_headings: (
+  "h1": "xl",
+  "h2": "lg",
+  "h3": "md",
+  "h4": "base",
+);
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @include text-style("base", "regular", "base");
+
+  background: color("page");
+  color: color("text");
+  font-family: $font-family;
+  -webkit-font-smoothing: antialiased;
+}
+
+@each $tag, $size in $_headings {
+  #{$tag} {
+    @include text-style($size, "bold");
+
+    text-wrap: balance;
+  }
+}
+
+:where(a) {
+  color: color("accent");
+  text-underline-offset: 0.15em;
+}
+
+:where(a:hover) {
+  color: color("accent-hover");
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]) {
+  @include focus-ring;
+}
+
+::placeholder {
+  color: color("text-placeholder");
+  opacity: 1;
+}
+
+::selection {
+  background: color("surface-soft");
+  color: color("text");
+}

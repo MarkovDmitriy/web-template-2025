@@ -1,0 +1,73 @@
+@use "../abstracts" as *;
+
+$_screen-only: (
+  ".skip-link",
+  ".nav",
+  ".search-bar",
+  ".quick-filters",
+  ".filters",
+  ".pagination",
+  ".breadcrumbs",
+  ".anchor-nav",
+  ".apply-bar",
+  ".button",
+  ".cta",
+  ".how-it-works",
+  ".latest-jobs__all",
+  ".similar-jobs",
+  ".footer",
+);
+
+@page {
+  size: a4;
+  margin: 12mm;
+}
+
+@media print {
+  #{$_screen-only} {
+    display: none !important;
+  }
+
+  .is-print-only {
+    display: block !important;
+  }
+
+  html {
+    font-size: 10pt;
+  }
+
+  body {
+    background: none;
+    color: palette("black");
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-shadow: none !important;
+    animation: none !important;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+
+  li,
+  tr,
+  img {
+    break-inside: avoid;
+  }
+}

@@ -1,21 +1,247 @@
-// _mixins.scss
-@mixin container($max: 1200px) {
-  width: 100%;
-  max-width: $max;
-  margin-inline: auto;
-  padding-inline: 16px;
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+@use "variables" as v;
+@use "functions" as f;
+@use "colors" as c;
+
+// $print: also apply on paper, where A4 is narrower than the md breakpoint.
+@mixin media-up($bp, $print: false) {
+  @if $print {
+    @media (min-width: f.breakpoint($bp)), print {
+      @content;
+    }
+  } @else {
+    @media (min-width: f.breakpoint($bp)) {
+      @content;
+    }
+  }
 }
 
-@mixin flex-center($gap: 8px) {
+// Skips a breakpoint whose value equals the previous one, so no media query repeats a rule.
+@mixin each-breakpoint($values) {
+  $keys: map.keys($values);
+
+  @for $i from 1 through list.length($keys) {
+    $bp: list.nth($keys, $i);
+    $value: map.get($values, $bp);
+    $previous: if(sass($i > 1): map.get($values, list.nth($keys, $i - 1)); else: null);
+
+    @if $bp == "base" {
+      @content ($value);
+    } @else if $value != $previous {
+      @include media-up($bp) {
+        @content ($value);
+      }
+    }
+  }
+}
+
+// $bleed: the box spans the full width while its content lines up with the
+// content column (for header, footer and bars with a full-width background).
+@mixin container($max: v.$container-max, $bleed: false) {
+  width: 100%;
+
+  @if not $bleed {
+    max-width: f.rem($max) + 2 * f.rem(map.get(v.$page-margins, "lg"));
+    margin-inline: auto;
+  }
+
+  @include each-breakpoint(v.$page-margins) using ($margin) {
+    @if $bleed {
+      padding-inline: max(#{f.rem($margin)}, calc((100% - #{f.rem($max)}) / 2));
+    } @else {
+      padding-inline: f.rem($margin);
+    }
+  }
+}
+
+@mixin stack($gap: null, $align: null, $justify: null) {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: if(sass($gap): f.space($gap); else: null);
+  align-items: $align;
+  justify-content: $justify;
+}
+
+@mixin cluster($gap: null, $align: null, $justify: null) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: if(sass($gap): f.space($gap); else: null);
+  align-items: $align;
+  justify-content: $justify;
+}
+
+@mixin grid($columns: 1, $gap: 0) {
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
   gap: $gap;
 }
 
-@mixin respond($breakpoint) {
-  @if $breakpoint == md {
-    @media (min-width: 768px) { @content; }
-  } @else if $breakpoint == lg {
-    @media (min-width: 1280px) { @content; }
+// Columns pad half a gutter each side and the row pulls back by the same amount,
+// so columns sit one gutter apart with flush outer edges.
+@mixin row($gutters: v.$gutters) {
+  display: flex;
+  flex-wrap: wrap;
+  row-gap: var(--row-gap, var(--gutter));
+  margin-inline: calc(var(--gutter) / -2);
+
+  @include each-breakpoint($gutters) using ($gutter) {
+    --gutter: #{f.rem($gutter)};
   }
+}
+
+@mixin col-span($span, $total: v.$grid-columns) {
+  $width: math.percentage(math.div($span, $total));
+
+  flex: 0 0 $width;
+  max-width: $width;
+}
+
+@mixin col($spans, $total: v.$grid-columns) {
+  padding-inline: calc(var(--gutter) / 2);
+
+  @if meta.type-of($spans) == "map" {
+    @include each-breakpoint($spans) using ($span) {
+      @include col-span($span, $total);
+    }
+  } @else {
+    @include col-span($spans, $total);
+  }
+}
+
+@mixin list-reset {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@mixin stretched-link {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+}
+
+@mixin query-up($min) {
+  @container (min-width: #{f.rem($min)}) {
+    @content;
+  }
+}
+
+@mixin text-style($size, $weight: "regular", $line-height: "tight") {
+  font-size: f.font-size($size);
+  font-weight: f.font-weight($weight);
+  line-height: f.line-height($line-height);
+}
+
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@mixin visually-shown {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
+}
+
+@mixin surface($radius: "lg") {
+  border: v.$border-width solid c.color("border");
+  border-radius: f.radius($radius);
+  background: c.color("surface");
+}
+
+@mixin pill($pad-block, $pad-inline) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $pad-block $pad-inline;
+  border: v.$border-width solid transparent;
+  border-radius: f.radius("full");
+}
+
+@mixin chip-look {
+  @include pill(f.space(1.75), f.space(3.5));
+  @include text-style("sm", "medium");
+
+  border-color: c.color("border");
+  background: c.color("surface");
+  color: c.color("text");
+  text-decoration: none;
+}
+
+@mixin key-value-row {
+  display: flex;
+  gap: f.space(4);
+  align-items: baseline;
+  justify-content: space-between;
+  padding-block: f.space(2);
+}
+
+@mixin logo-size($key) {
+  --logo-size: #{f.rem(f.token(v.$logo-sizes, $key, "logo size"))};
+}
+
+@mixin focus-ring($offset: v.$focus-offset) {
+  &:focus-visible {
+    outline: v.$border-width-strong solid c.color("focus");
+    outline-offset: $offset;
+  }
+}
+
+// A 1px inner shadow thickens the border to 2px without shifting the layout.
+@mixin field-ring($tone: "accent") {
+  border-color: c.color($tone);
+  outline: none;
+  box-shadow:
+    inset 0 0 0 v.$border-width c.color($tone),
+    0 0 0 v.$ring-width c.color("ring-#{$tone}");
+}
+
+@mixin button-size($size) {
+  $spec: f.token(v.$button-sizes, $size, "button size");
+
+  padding: f.rem(list.nth($spec, 1)) f.rem(list.nth($spec, 2));
+  border-radius: f.radius(list.nth($spec, 4));
+  font-size: f.font-size(list.nth($spec, 3));
+  line-height: f.line-height("tight");
+}
+
+@mixin button-variant($fill, $text, $shadow: "md") {
+  @if $fill {
+    border-color: c.color($fill);
+    background: c.color($fill);
+    color: c.color($text);
+    box-shadow: f.shadow($shadow);
+  } @else {
+    border-color: c.color($text);
+    background: transparent;
+    color: c.color($text);
+    box-shadow: none;
+  }
+}
+
+@mixin transition($props...) {
+  transition-duration: f.duration("base");
+  transition-property: $props;
+  transition-timing-function: v.$easing;
+}
+
+@mixin animate($name, $speed: "slow", $delay: 0ms, $fill: backwards) {
+  animation: $name f.duration($speed) v.$easing $delay $fill;
 }

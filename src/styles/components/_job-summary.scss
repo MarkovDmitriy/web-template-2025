@@ -1,0 +1,57 @@
+@use "../abstracts" as *;
+
+.job-summary {
+  @include surface;
+  @include logo-size("sm");
+
+  display: grid;
+  grid-template-areas:
+    "logo title salary"
+    "logo meta posted";
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: space(3);
+  align-items: center;
+  padding: space(4);
+
+  &__logo {
+    grid-area: logo;
+  }
+
+  &__title {
+    @include text-style("base", "medium");
+
+    grid-area: title;
+  }
+
+  &__link {
+    color: color("text");
+    text-decoration: none;
+
+    &:hover {
+      color: color("text");
+      text-decoration: underline;
+    }
+  }
+
+  &__meta {
+    @include text-style("sm");
+
+    grid-area: meta;
+    color: color("text-muted");
+  }
+
+  &__salary {
+    @include text-style("sm", "medium");
+
+    grid-area: salary;
+    text-align: right;
+  }
+
+  &__posted {
+    @include text-style("xs");
+
+    grid-area: posted;
+    color: color("text-muted");
+    text-align: right;
+  }
+}

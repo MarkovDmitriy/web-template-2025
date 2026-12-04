@@ -27,7 +27,7 @@
   </header>
 
   <main class="home" id="main">
-    <section class="intro" aria-labelledby="intro-title">
+    <section class="intro anim-fade-in" aria-labelledby="intro-title">
       <h1 class="intro__title" id="intro-title" data-i18n="home.title">Search IT jobs at startups</h1>
 
       <form class="search-bar intro__search" action="jobs.html" method="get" role="search">
@@ -62,9 +62,9 @@
         <a class="latest-jobs__all" href="jobs.html"><span data-i18n="home.latest.viewAll">View all</span><span class="hidden" data-i18n="home.latest.viewAllHidden"> jobs</span></a>
       </div>
 
-      <ul class="job-list">
+      <ul class="job-list anim-stagger">
         <% jobs.slice(0, 4).forEach((job) => { %>
-        <li class="job-list__item"><%- include("partials/job-card", { job, company: companyByName[job.company] }) %></li>
+        <li class="job-list__item anim-slide-up"><%- include("partials/job-card", { job, company: companyByName[job.company] }) %></li>
         <% }); %>
       </ul>
 

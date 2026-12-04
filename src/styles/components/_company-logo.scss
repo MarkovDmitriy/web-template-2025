@@ -1,0 +1,36 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+$_tones: (
+  "dark": "surface-dark",
+  "light": "accent-decor",
+  "gray": "text-muted",
+);
+
+$_size: var(--logo-size, #{rem(map.get($logo-sizes, "sm"))});
+
+.company-logo {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: $_size;
+  height: $_size;
+  overflow: hidden;
+  border-radius: radius("lg");
+  color: color("on-accent-strong");
+  font-size: calc(#{$_size} / 2);
+  font-weight: font-weight("bold");
+  line-height: 1;
+
+  &__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @each $tone, $role in $_tones {
+    &--#{$tone} {
+      background: color($role);
+    }
+  }
+}

@@ -1,0 +1,37 @@
+@use "../abstracts" as *;
+
+.apply-bar {
+  @include container($bleed: true);
+
+  position: sticky;
+  bottom: 0;
+  z-index: z("sticky");
+  display: grid;
+  grid-template-areas:
+    "salary button"
+    "meta button";
+  grid-template-columns: 1fr auto;
+  column-gap: space(4);
+  align-items: center;
+  padding-block: space(4);
+  border-top: $border-width solid color("border");
+  background: color("surface");
+
+  &__salary {
+    @include text-style("base", "medium");
+
+    grid-area: salary;
+  }
+
+  &__meta {
+    @include text-style("xs");
+
+    grid-area: meta;
+    margin-top: space(0.5);
+    color: color("text-muted");
+  }
+
+  &__button {
+    grid-area: button;
+  }
+}

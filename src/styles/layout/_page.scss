@@ -1,0 +1,31 @@
+@use "sass:list";
+@use "../abstracts" as *;
+
+// Page shells: the <main> of each page. Values are space() steps from the design:
+// gap per breakpoint, then padding top and bottom.
+$_shells: (
+  "home": (("base": 4, "md": 8), 8, 12),
+  "jobs": (("base": 4), 6, 10),
+  "job-details": (("base": 6), 6, 10),
+  "apply": (("base": 4), 6, 10),
+  "sent": (("base": 6), 10, 16),
+);
+
+body {
+  @include stack;
+}
+
+@each $page, $shell in $_shells {
+  .#{$page} {
+    @include container;
+    @include stack;
+
+    flex: 1;
+    padding-top: space(list.nth($shell, 2));
+    padding-bottom: space(list.nth($shell, 3));
+
+    @include each-breakpoint(list.nth($shell, 1)) using ($gap) {
+      gap: space($gap);
+    }
+  }
+}

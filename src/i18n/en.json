@@ -112,7 +112,8 @@
       "posted": "Posted"
     },
     "perMonth": "per month",
-    "applyNow": "Apply now"
+    "applyNow": "Apply now",
+    "applyBar": "Apply for this job"
   },
   "apply": {
     "breadcrumb": "Apply",

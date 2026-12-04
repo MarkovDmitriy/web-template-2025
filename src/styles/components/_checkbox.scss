@@ -1,0 +1,39 @@
+@use "../abstracts" as *;
+
+.checkbox {
+  @include transition(background-color, border-color, box-shadow);
+
+  display: inline-grid;
+  flex-shrink: 0;
+  place-content: center;
+  width: rem($checkbox-size);
+  height: rem($checkbox-size);
+  margin: 0;
+  border: $border-width-control solid color("border-input");
+  border-radius: radius("sm");
+  background: color("surface");
+  appearance: none;
+  cursor: pointer;
+
+  &::before {
+    content: "✓";
+    color: color("on-accent-strong");
+    font-size: font-size("xs");
+    font-weight: font-weight("bold");
+    line-height: 1;
+    opacity: 0;
+  }
+
+  &:checked {
+    border-color: color("accent");
+    background: color("accent");
+  }
+
+  &:checked::before {
+    opacity: 1;
+  }
+
+  &:user-invalid {
+    @include field-ring("danger");
+  }
+}

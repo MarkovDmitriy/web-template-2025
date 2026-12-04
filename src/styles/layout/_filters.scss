@@ -1,0 +1,53 @@
+@use "../abstracts" as *;
+
+$_legend-width: 72px;
+$_chip-column: calc(#{rem($_legend-width)} + #{space(2)});
+
+.filters {
+  &__form {
+    @include stack(4);
+  }
+
+  &__group {
+    @include cluster(2, center);
+
+    @include media-up(md) {
+      padding-left: $_chip-column;
+    }
+  }
+
+  &__group + &__group {
+    @include media-up(md) {
+      margin-top: calc(-1 * space(2));
+    }
+  }
+
+  &__legend {
+    @include text-style("sm");
+
+    float: left;
+    width: 100%;
+
+    @include media-up(md) {
+      width: rem($_legend-width);
+      margin-left: calc(-1 * #{$_chip-column});
+    }
+  }
+
+  &__bar {
+    position: relative;
+  }
+
+  &__reset {
+    @include text-style("sm", "medium");
+
+    position: absolute;
+    top: 0;
+    right: 0;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}

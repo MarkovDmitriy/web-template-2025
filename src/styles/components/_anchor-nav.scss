@@ -1,0 +1,53 @@
+@use "../abstracts" as *;
+
+.anchor-nav {
+  &__title {
+    @include visually-hidden;
+  }
+
+  &__list {
+    @include cluster(2);
+  }
+
+  &__link {
+    @include chip-look;
+    @include transition(border-color, color);
+
+    &:hover {
+      border-color: color("accent-decor");
+      color: color("text");
+    }
+  }
+
+  @include media-up(lg) {
+    padding-left: space(5);
+    border-left: $border-width-strong solid color("border");
+
+    &__title {
+      @include visually-shown;
+      @include text-style("sm", "medium");
+
+      margin-bottom: space(2);
+    }
+
+    &__list {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    &__link,
+    &__link:hover {
+      @include text-style("base");
+
+      display: block;
+      padding: space(1.5) 0;
+      border: 0;
+      background: none;
+      color: color("text-muted");
+    }
+
+    &__link:hover {
+      color: color("text");
+    }
+  }
+}

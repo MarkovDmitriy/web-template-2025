@@ -1,0 +1,54 @@
+@use "../abstracts" as *;
+
+$_height: 56px;
+
+$_icon-size: 13px;
+
+.search-bar {
+  @include surface;
+  @include transition(border-color, box-shadow);
+
+  display: flex;
+  gap: space(3);
+  align-items: center;
+  min-height: rem($_height);
+  padding: 0 space(3) 0 space(4);
+
+  &::before {
+    content: "";
+    flex-shrink: 0;
+    width: rem($_icon-size);
+    height: rem($_icon-size);
+    margin-inline: space(0.75);
+    border: $border-width-strong solid color("text-muted");
+    border-radius: radius("full");
+  }
+
+  &:focus-within {
+    @include field-ring("accent");
+  }
+
+  &__input {
+    @include text-style("sm");
+
+    flex: 1;
+    min-width: 0;
+    min-height: rem($control-height);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: color("text");
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &__button {
+    @include button-size("sm");
+    @include button-variant("accent", "on-accent", "sm");
+
+    flex-shrink: 0;
+    border: $border-width solid transparent;
+  }
+}

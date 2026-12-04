@@ -1,0 +1,17 @@
+@use "../abstracts" as *;
+
+.jobs {
+  &__header {
+    @include cluster(3, center);
+  }
+
+  &__count {
+    @include text-style("sm");
+
+    color: color("text-muted");
+  }
+}
+
+.results {
+  @include stack(4);
+}

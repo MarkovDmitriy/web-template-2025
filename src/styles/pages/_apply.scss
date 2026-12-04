@@ -1,0 +1,55 @@
+@use "../abstracts" as *;
+
+$_action-min: 200px;
+
+.apply {
+  &__intro {
+    @include text-style("sm");
+
+    margin-top: calc(-1 * space(2.5));
+    color: color("text-muted");
+  }
+}
+
+.apply-form {
+  @include surface;
+
+  display: grid;
+  gap: space(4);
+  padding: space(4);
+
+  &__note {
+    @include text-style("xs");
+
+    grid-column: 1 / -1;
+    justify-self: end;
+    color: color("text-muted");
+  }
+
+  &__group {
+    display: contents;
+  }
+
+  &__actions {
+    @include stack(3);
+
+    grid-column: 1 / -1;
+  }
+
+  @include media-up(md) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: space(6);
+
+    &__field--full {
+      grid-column: 1 / -1;
+    }
+
+    &__actions {
+      flex-direction: row;
+    }
+
+    &__actions > .button {
+      min-width: rem($_action-min);
+    }
+  }
+}

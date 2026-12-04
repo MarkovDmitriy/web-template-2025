@@ -1,0 +1,135 @@
+@use "../abstracts" as *;
+
+$_anchor-column: 200px;
+$_bullet: 6px;
+$_bullet-top: 0.55em;
+
+.job {
+  @include stack(6);
+
+  & > [itemscope] {
+    display: none;
+  }
+
+  &__header {
+    @include logo-size("lg");
+
+    display: grid;
+    gap: space(3);
+  }
+
+  &__meta {
+    @include text-style("sm");
+
+    color: color("text-muted");
+  }
+
+  &__tags,
+  &__benefits {
+    @include cluster(2);
+  }
+
+  &__section {
+    @include stack(3);
+
+    padding-bottom: space(6);
+    border-bottom: $border-width solid color("border");
+  }
+
+  &__description {
+    @include stack(3);
+
+    line-height: line-height("base");
+  }
+
+  &__list {
+    @include stack(2);
+  }
+
+  &__requirement {
+    position: relative;
+    padding-left: space(4.5);
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: $_bullet-top;
+      left: space(0.5);
+      width: rem($_bullet);
+      height: rem($_bullet);
+      border-radius: radius("full");
+      background: color("accent-decor");
+    }
+  }
+
+  &__benefit {
+    @include chip-look;
+  }
+
+  @include media-up(md, $print: true) {
+    &__header {
+      @include logo-size("xl");
+
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: space(1.5) space(4);
+    }
+
+    &__logo {
+      grid-row: span 3;
+      border-radius: radius("xl");
+    }
+
+    &__meta {
+      @include text-style("base");
+    }
+  }
+
+  @include media-up(lg) {
+    display: grid;
+    grid-template-columns: rem($_anchor-column) minmax(0, 1fr);
+    gap: space(6) space(10);
+
+    & > * {
+      grid-column: 2;
+    }
+
+    &__header {
+      grid-column: 1 / -1;
+    }
+
+    &__anchors {
+      position: sticky;
+      top: space(6);
+      grid-row: 2 / span 5;
+      grid-column: 1;
+      align-self: start;
+    }
+  }
+}
+
+.similar-jobs {
+  @include stack(3);
+
+  padding-bottom: space(6);
+  border-bottom: $border-width solid color("border");
+
+  @include media-up(lg) {
+    margin-left: rem($_anchor-column) + space(10);
+  }
+}
+
+@media print {
+  .job {
+    gap: space(3);
+  }
+
+  .job__section {
+    gap: space(1.5);
+    padding-bottom: space(3);
+  }
+
+  .job__description,
+  .job__list {
+    gap: space(1);
+  }
+}

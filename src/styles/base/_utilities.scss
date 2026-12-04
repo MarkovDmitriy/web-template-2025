@@ -1,0 +1,35 @@
+@use "../abstracts" as *;
+
+$_sides: (
+  "mt": margin-top,
+  "mb": margin-bottom,
+  "p": padding,
+);
+
+@each $prefix, $property in $_sides {
+  @each $step in $space-steps {
+    .#{$prefix}-#{$step} {
+      #{$property}: space($step) !important;
+    }
+  }
+}
+
+.hidden {
+  @include visually-hidden;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+@each $bp, $width in $breakpoints {
+  .is-hidden-#{$bp}-up {
+    @include media-up($bp) {
+      display: none !important;
+    }
+  }
+}
+
+.is-print-only {
+  display: none !important;
+}

@@ -1,6 +1,38 @@
-// _header.scss
-@use "../abstracts/mixins" as *;
+@use "../abstracts" as *;
 
-.u-header { border-bottom: 1px solid rgba(255,255,255,.1); }
-.u-nav { @include container(); @include flex-center(16px); justify-content: space-between; padding-block: 12px; }
-.u-menu { @include flex-center(12px); list-style: none; margin: 0; padding: 0; }
+$_logo-size: 28px;
+
+.header {
+  @include container($bleed: true);
+
+  display: flex;
+  gap: space(4);
+  align-items: center;
+  justify-content: space-between;
+  padding-block: space(4);
+  border-bottom: $border-width solid color("border");
+  background: color("surface");
+
+  @include media-up(md) {
+    padding-block: space(5);
+  }
+
+  &__logo {
+    display: flex;
+    flex-shrink: 0;
+    gap: space(2.5);
+    align-items: center;
+    color: color("text");
+    text-decoration: none;
+  }
+
+  &__logo-mark {
+    width: rem($_logo-size);
+    height: rem($_logo-size);
+    border-radius: radius("lg");
+  }
+
+  &__logo-text {
+    @include text-style("md", "bold");
+  }
+}

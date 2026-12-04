@@ -1,0 +1,22 @@
+@use "../abstracts" as *;
+
+.tag {
+  @include pill(space(1.25), space(2.5));
+  @include text-style("xs", "medium");
+
+  border-color: color("border");
+  background: color("surface-soft");
+  color: color("accent-strong");
+  white-space: nowrap;
+
+  &--remote {
+    border-color: color("accent");
+    background: color("accent");
+    color: color("on-accent-strong");
+  }
+
+  &--level {
+    border-color: color("accent-strong");
+    background: transparent;
+  }
+}

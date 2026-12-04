@@ -1,0 +1,30 @@
+@use "../abstracts" as *;
+
+.breadcrumbs {
+  &__list {
+    @include text-style("sm");
+    @include cluster(2);
+
+    color: color("text-muted");
+  }
+
+  &__item + &__item::before {
+    content: "/";
+    margin-right: space(2);
+  }
+
+  &__link {
+    color: color("text-muted");
+    text-decoration: none;
+
+    &:hover {
+      color: color("text");
+      text-decoration: underline;
+    }
+
+    &[aria-current="page"] {
+      color: color("text");
+      font-weight: font-weight("medium");
+    }
+  }
+}
