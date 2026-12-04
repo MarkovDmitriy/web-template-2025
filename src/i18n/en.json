@@ -86,7 +86,7 @@
       "hoursFrom": "Hours/week from",
       "hoursTo": "to",
       "strict": "Strict match",
-      "strictHint": "Whole job range must fit inside the filter",
+      "strictHint": "The job’s whole range of hours must fit between “from” and “to”.",
       "show": "Show jobs",
       "reset": "Reset",
       "hoursError": "“From” must not be more than “to”."
