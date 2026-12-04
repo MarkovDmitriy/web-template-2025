@@ -188,7 +188,10 @@
     "name": "Name",
     "email": "Email",
     "date": "Date",
-    "backToJobs": "Back to jobs"
+    "backToJobs": "Back to jobs",
+    "loading": "Loading your application…",
+    "notFoundTitle": "Application not found",
+    "notFoundText": "The link may be wrong, or the application was removed."
   },
   "time": {
     "today": "Today",
@@ -211,6 +214,7 @@
     "loadJobs": "Couldn't load jobs",
     "pageNotFound": "Page not found",
     "pageNotFoundText": "This link doesn't lead to a list of jobs.",
-    "loadJob": "Couldn't load this job"
+    "loadJob": "Couldn't load this job",
+    "loadApplication": "Couldn't load your application"
   }
 }

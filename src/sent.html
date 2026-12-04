@@ -1,6 +1,3 @@
-<%
-  const job = jobs[0];
--%>
 <!doctype html>
 <html lang="en">
 <head>
@@ -30,7 +27,9 @@
   </header>
 
   <main class="sent" id="main">
-    <section class="success-card" aria-labelledby="sent-title">
+    <div class="sent__status" aria-live="polite"></div>
+
+    <section class="success-card" aria-labelledby="sent-title" hidden>
       <span class="success-card__icon" aria-hidden="true">✓</span>
       <h1 class="success-card__title" id="sent-title" data-i18n="sent.title">Application sent</h1>
       <p class="success-card__text" data-i18n="sent.text">The employer will contact you by email.</p>
@@ -38,23 +37,23 @@
       <dl class="success-card__details">
         <div class="success-card__row">
           <dt class="success-card__term" data-i18n="sent.job">Job</dt>
-          <dd class="success-card__value"><%= job.title %></dd>
+          <dd class="success-card__value"><a href="job.html" data-slot="job"></a></dd>
         </div>
         <div class="success-card__row">
           <dt class="success-card__term" data-i18n="sent.company">Company</dt>
-          <dd class="success-card__value"><%= job.company %></dd>
+          <dd class="success-card__value" data-slot="company"></dd>
         </div>
         <div class="success-card__row">
           <dt class="success-card__term" data-i18n="sent.name">Name</dt>
-          <dd class="success-card__value">Olena Shevchenko</dd>
+          <dd class="success-card__value" data-slot="name"></dd>
         </div>
         <div class="success-card__row">
           <dt class="success-card__term" data-i18n="sent.email">Email</dt>
-          <dd class="success-card__value">name@mail.com</dd>
+          <dd class="success-card__value" data-slot="email"></dd>
         </div>
         <div class="success-card__row">
           <dt class="success-card__term" data-i18n="sent.date">Date</dt>
-          <dd class="success-card__value"><time datetime="2026-11-20">20 Nov 2026</time></dd>
+          <dd class="success-card__value"><time datetime="" data-slot="date"></time></dd>
         </div>
       </dl>
 
@@ -66,5 +65,7 @@
   </main>
 
   <%- include("partials/footer") %>
+  <%- include("partials/status-template") %>
+  <script type="module" src="./js/pages/sent.js"></script>
 </body>
 </html>
