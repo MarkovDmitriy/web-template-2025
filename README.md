@@ -1,29 +1,29 @@
 # DevJobs
 
-A job board for IT startups.
+A job board for IT startups: search and filter jobs, read the details, like a job and apply.
 
-**Preview:** https://dmytro-mar.github.io/web-2026/
+**Preview:** https://dmytro-mar.github.io/web-2026/ (needs the local API, see [Using the preview](#using-the-preview))
 
-Data: jobs, companies and applications, served locally by json-server.
+Data: jobs, companies and applications, served by json-server from `api/db.json`. The JavaScript has no hard-coded data: every list, page and count comes from the API.
 
 ## Pages
-| Page | File |
-|---|---|
-| Home | `index.html` |
-| Jobs (search, filters, pagination) | `jobs.html` |
-| Job details | `job.html` |
-| Apply | `apply.html` |
-| Application sent | `sent.html` |
+| Page | File | Route |
+|---|---|---|
+| Home | `index.html` | none |
+| Jobs: search, filters, sorting, pagination | `jobs.html` | `#/list?work=Remote&level=Middle&from=6` |
+| Job details | `job.html` | `#/item/3` |
+| Apply | `apply.html` | `#/item/3` (the job applied for) |
+| Application sent | `sent.html` | `#/application/12` |
 
 ## Stack
 - Vite, with plain ES modules and classes (no UI frameworks, no TypeScript)
-- EJS partials for repeated static blocks, rendered at build time by vite-plugin-ejs
+- EJS partials for repeated static blocks, rendered at build time by vite-plugin-ejs; `<template>` elements for everything JS renders
+- axios for HTTP and dayjs for dates, the only runtime libraries
+- json-server 0.17 as the REST API
 - schema.org `JobPosting` microdata on job cards and the job details page
-- i18n-ready markup: `data-i18n` keys with a dictionary in `src/i18n/en.json`
+- i18n: `data-i18n` keys and a dictionary in `src/i18n/en.json`, also used for every string JS renders
 - SCSS with a 7-1 architecture and BEM naming (see [Styles](#styles))
 - Roboto, self-hosted (latin subset, woff2)
-- axios and dayjs
-- json-server 0.17 as the mock REST API
 - ESLint (flat config) and stylelint
 
 ## Quick start
@@ -34,51 +34,134 @@ npm install
 npm run dev:vite
 ```
 - App: http://localhost:5173
-- API: http://localhost:5174
+- API: http://localhost:5174 (json-server, with a 300 ms delay so loading states are visible)
+
+To move the job dates up to today (for "Posted 2 days ago" and "new this week"), run `npm run seed` before starting.
+
+## Running json-server
+| Command | What it does |
+|---|---|
+| `npm run api` | Starts json-server alone on port 5174 |
+| `npm run dev:vite` | Starts Vite and json-server together |
+| `npm run seed` | Regenerates `api/db.json` (42 jobs, 8 companies, no applications) with dates relative to today, and resets the runtime copy |
+| `npm run api:reset` | Discards likes and applications: copies `api/db.json` over the runtime copy |
+
+json-server serves `api/db.runtime.json`, a gitignored copy of `api/db.json`, so likes and applications never change the committed data. The copy is created on the first start and kept between restarts.
+
+The same command without the npm scripts: `npx json-server --watch api/db.json --port 5174 --delay 300`. This writes into `api/db.json` itself.
+
+### Using the preview
+GitHub Pages hosts only the static site, so the preview calls the API on your own machine:
+
+1. Clone the repo, run `npm install`, then `npm run api`.
+2. Open the preview link. Chrome may ask to allow the site to access devices on your local network: allow it.
+
+Without a running API, each page shows "Can't reach the API" with a Retry button.
 
 ## Scripts
 | Script | What it does |
 |---|---|
 | `npm run dev:vite` | Starts Vite and json-server together |
+| `npm run api` | Starts json-server alone |
+| `npm run api:reset` | Resets the API data to `api/db.json` |
+| `npm run seed` | Regenerates `api/db.json` with fresh dates |
 | `npm run build:vite` | Lints, then builds to `dist/` |
-| `npm run preview:vite` | Lints, then serves the production build |
+| `npm run preview:vite` | Lints, then serves the production build (start the API separately) |
 | `npm run lint` | Runs ESLint and stylelint |
 | `npm run lint:js` | ESLint only |
 | `npm run lint:styles` | stylelint over `src/**/*.scss` |
 
+`VITE_API_URL` changes the API address at build time, e.g. `VITE_API_URL=https://api.example.com npm run build:vite`.
+
 ## Deployment
-Every push to `main` builds the site and publishes `dist/` to GitHub Pages (`.github/workflows/deploy.yml`).
+Every push to `main` builds the site and publishes `dist/` to GitHub Pages (`.github/workflows/deploy.yml`). The build sets `STATIC_HOSTING=true`, which switches the Apply form's no-JS fallback from POST to GET, because a static host answers a POST with 405. With JS, the form always POSTs to the API.
 
-## API
-json-server reads `api/db.json`, and `api/routes.json` maps short routes onto its collections. Endpoints for this project:
+## Features
+### Jobs list
+- **Search** (`q`, full text), **work type** and **level** chips, **stack** chips, **salary from**, **hours per week** (normal: the job's average hours are in the range; strict: its whole range is), and **sort** by newest or salary. All filtering, sorting and paging happens in json-server queries.
+- **State in the URL:** `#/list?q=react&work=Remote&from=12`. Links can be shared, and Back and Forward restore the filters. Default values are left out of the URL, and unknown values are dropped.
+- **When filters apply:** checkboxes and the sort menu at once; search, salary and hours 400 ms after typing stops (one history entry per typing session); Enter or "Show jobs" at once.
+- **Pagination by position:** the URL keeps where the page starts (`from=12`), the request uses `_start`/`_limit`, and the total comes from `X-Total-Count`. Long lists show `1 … 4 5 6 … 9`; a position past the end jumps to the last page.
+- An inverted hours range ("from" above "to") marks both fields invalid and doesn't filter.
+- Older requests are cancelled when a new one starts, so a slow answer can't replace a newer one.
 
-| Endpoint | Collection |
+### Home
+Stats (open jobs, startups, new this week), the 4 latest jobs and the top 6 companies by open roles, loaded in parallel. Popular searches link straight to filtered lists.
+
+### Job details
+All the job's data, similar jobs at the same level, the sticky apply bar, and the page title and description updated for the job.
+
+**Like (bonus):** an optimistic toggle.
+- Every click updates the button and the count at once. The server is updated in the background, one request at a time, until it matches the last click.
+- If a request fails, the button rolls back to the last confirmed state and an error is announced.
+- Liked jobs are remembered in `localStorage` and synced across tabs.
+
+### Apply
+- The form uses native constraints: `required`, `pattern` (email, phone), `minlength`, `maxlength`, `type="email"` and `type="url"`.
+- JS checks them on submit, marks invalid fields with `aria-invalid`, shows their messages and focuses the first one. Each message clears as soon as its field becomes valid.
+- A valid form is POSTed to `/applications`, then the Sent page shows it from the API. If sending fails, an error is shown and nothing typed is lost.
+
+### Loading, empty and error states
+- **Lists** show skeleton cards while loading. Pages show a loading card.
+- **Empty:** "No jobs match your filters", with a Reset link.
+- **Not found:** an unknown job, application or route.
+- **API errors** have a message for each case (can't reach, timeout, server error) and a Retry button. Focus moves to the new content after Retry and page changes.
+
+### Cache
+GET answers are cached for 60 s in `localStorage`, so going from the list to a job and back doesn't ask the server again. The cache is shared by all tabs. A like or an application clears that collection's entries in every tab, and the like count is always read fresh.
+
+## JavaScript
+| Module | Role |
 |---|---|
-| `GET /topic9/jobs`, `GET /topic9/jobs/:id` | `t9_jobs` |
-| `GET /topic9/companies` | `t9_companies` |
-| `GET, POST /topic9/applications` | `t9_applications` |
-| `GET /topic9/jobs/:id/applications` | applications for one job |
+| `api/http.js` | `HttpClient` on axios; turns failures into one `ApiError` with a code (`network`, `timeout`, `notFound`, `status`, `cancelled`) |
+| `api/cache.js` | `RequestCache`: GET cache with a time to live |
+| `services/ItemService.js` | One json-server collection: `list` (with the total), `get`, `count`, `create`, `update`; writes clear the cache |
+| `services/JobService.js`, `CompanyService.js`, `ApplicationService.js` | Collection-specific queries, e.g. turning the Jobs page state into json-server params |
+| `router/HashRouter.js` | Routes such as `#/item/:id` with query params, fallback and not-found; leaves in-page anchors (`#overview`) alone |
+| `utils/queryState.js` | `QueryState`: page state to query string and back, from a typed schema |
+| `views/ListView.js`, `FiltersView.js` | Jobs page: results and the filter form |
+| `views/HomeView.js`, `DetailsView.js`, `ApplyView.js`, `FormView.js`, `SentView.js` | The other pages |
+| `components/` | `JobCard`, `CompanyTile`, `CompanyLogo`, `Paginator`, `StatusView`, `LikeButton`, template helpers |
+| `i18n/I18n.js` | `t(key, params)` with plurals (`Intl.PluralRules`), `apply()` for `data-i18n` attributes |
+| `utils/format.js`, `utils/likes.js` | Salary, hours and date formatting; the liked-jobs store |
+| `pages/*.js` | One entry per page: wires a view to its router |
 
-Query parameters: `_page`, `_limit`, `_sort`, `_order`, `q`, and field filters such as `?level=Junior`. See [api/API_MAP.md](./api/API_MAP.md) for the full list.
+All rendering is hand-written DOM: templates are cloned and filled with `textContent`; API data never goes through `innerHTML`.
+
+### How the lab requirements map to the code
+| Requirement | Where |
+|---|---|
+| Data from json-server through axios, `api/http.js` | `HttpClient`, services |
+| `ItemService`, `ListView`, `Paginator` classes | `services/ItemService.js`, `views/ListView.js`, `components/Paginator.js` |
+| Filter, search, sorting; state in the URL | `FiltersView`, `JobService.toParams`, `QueryState` |
+| Pagination | `Paginator`, `_start`/`_limit` + `X-Total-Count` |
+| Form with validation, POST to json-server | `FormView` |
+| Request cache, loading and error states | `RequestCache`, `StatusView` |
+| Hash router: `#/list`, `#/item/1` | `HashRouter` on every page |
+| Optimistic like with rollback | `LikeButton` |
 
 ## Structure
 ```
-api/            db.json, routes.json (mock API)
-src/           Vite root: every src/*.html is a page of the multi-page build
-  *.html        pages: index, jobs, job, apply, sent
-  partials/     EJS partials: head, footer, job-card, company-logo, company-tile
-  data/         sample content for the static pages (used by EJS at build time)
-  i18n/         en.json: UI text dictionary for data-i18n keys
-  assets/img/   images (webp + jpg)
-  assets/fonts/ Roboto woff2 files and their licence (OFL)
-  styles/       SCSS 7-1: abstracts, base, components, layout, pages, themes, vendors, main.scss
-  js/
-    api/        http client and endpoints
-    core/       store and utilities
-    main.js     entry point
+api/
+  seed.js        generates db.json
+  db.json        seed data (committed)
+  runtime.js     makes db.runtime.json, the copy json-server writes (gitignored)
+  API_MAP.md     endpoints and the queries the pages use
+src/             Vite root: every src/*.html is a page of the multi-page build
+  *.html         pages: index, jobs, job, apply, sent
+  partials/      EJS partials: head, footer, and <template>s for job cards, company tiles, status cards
+  i18n/          en.json: UI text dictionary
+  assets/img/    images (webp + jpg)
+  assets/fonts/  Roboto woff2 files and their licence (OFL)
+  styles/        SCSS 7-1: abstracts, base, components, layout, pages, themes, vendors, main.scss
+  js/            api, services, router, views, components, i18n, utils, pages, main.js
 vite.config.js
 eslint.config.js
+stylelint.config.js
 ```
+
+## API
+See [api/API_MAP.md](./api/API_MAP.md) for the endpoints, fields and queries.
 
 ## Styles
 SCSS lives in `src/styles/` and follows the 7-1 pattern. `main.scss` only loads the folders, in cascade order:
@@ -124,7 +207,7 @@ Every folder has an `_index.scss` that forwards its partials.
 ### Accessibility
 - **Focus:** every focusable element shows a `:focus-visible` outline. Inputs and the search bar show a ring, and chips and job cards draw theirs through `:has()`.
 - **Reduced motion:** `prefers-reduced-motion: reduce` turns off animations, transitions, their delays and smooth scrolling.
-- **Form errors:** they appear after interaction, through `:user-invalid`.
+- **Form errors:** they appear after the user edits a field (`:user-invalid`) or after a submit attempt (`aria-invalid`, set by JS). Errors and status messages are announced through live regions and `role="alert"`.
 
 ### Linting rules for styles
 - No hex or named colours in `components/` and `layout/`, and no `px` for margin, padding, gap or offsets there. Values come from `abstracts/`.
@@ -146,4 +229,4 @@ Every folder has an `_index.scss` that forwards its partials.
 | 1 | Figma design: design system and 4 pages at 390 / 768 / 1280 | done |
 | 2 | Semantic HTML for the pages, navigation, responsive images, EJS partials, schema.org, i18n keys | done |
 | 3 | SCSS 7-1, responsive layout for 3 breakpoints | done |
-| 4 | JS with json-server: lists, filters, search, sorting, pagination, forms | planned |
+| 4 | JS with json-server: lists, filters, search, sorting, pagination, forms, cache, hash router, optimistic like | done |
