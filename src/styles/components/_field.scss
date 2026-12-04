@@ -19,8 +19,9 @@
     display: none;
   }
 
-  &__input:user-invalid ~ &__error,
-  &__checkbox:user-invalid ~ &__error {
+  // :user-invalid after the user edits a field; aria-invalid after a submit attempt.
+  &__input:is(:user-invalid, [aria-invalid="true"]) ~ &__error,
+  &__checkbox:is(:user-invalid, [aria-invalid="true"]) ~ &__error {
     display: block;
   }
 
@@ -37,7 +38,7 @@
     cursor: pointer;
   }
 
-  &__checkbox:user-invalid + &__label {
+  &__checkbox:is(:user-invalid, [aria-invalid="true"]) + &__label {
     color: color("danger");
   }
 

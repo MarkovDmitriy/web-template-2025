@@ -33,7 +33,8 @@
     opacity: 1;
   }
 
-  &:user-invalid {
+  &:user-invalid,
+  &[aria-invalid="true"] {
     @include field-ring("danger");
   }
 }

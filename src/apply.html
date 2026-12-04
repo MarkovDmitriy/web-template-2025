@@ -1,15 +1,10 @@
-<%
-  const job = jobs[0];
-  const company = companyByName[job.company];
-  const hours = job.hoursMin === job.hoursMax ? `${job.hoursMin}` : `${job.hoursMin}–${job.hoursMax}`;
-  const salary = `$${job.salaryMin.toLocaleString('en-US')}–${job.salaryMax.toLocaleString('en-US')}`;
--%>
 <!doctype html>
 <html lang="en">
 <head>
   <%- include('partials/head', {
-    title: `Apply for ${job.title} | DevJobs`,
-    description: `Apply for ${job.title} at ${job.company}. It takes about 2 minutes.`
+    title: 'Apply | DevJobs',
+    titleKey: 'apply.metaTitle',
+    description: 'Apply for an IT job at a startup. It takes about 2 minutes.'
   }) %>
 </head>
 <body>
@@ -35,28 +30,26 @@
     <nav class="breadcrumbs" aria-label="Breadcrumb" data-i18n-aria-label="details.breadcrumb">
       <ol class="breadcrumbs__list">
         <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="jobs.html" data-i18n="nav.jobs">Jobs</a></li>
-        <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="job.html"><%= job.title %></a></li>
+        <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="job.html" data-slot="crumb" data-i18n="details.crumb">Job</a></li>
         <li class="breadcrumbs__item"><a class="breadcrumbs__link" href="apply.html" aria-current="page" data-i18n="apply.breadcrumb">Apply</a></li>
       </ol>
     </nav>
 
-    <h1 class="apply__title"><span data-i18n="apply.titlePrefix">Apply for</span> <%= job.title %></h1>
-    <p class="apply__intro" data-i18n="apply.intro">Takes about 2 minutes.</p>
+    <h1 class="apply__title" tabindex="-1" data-slot="title" data-i18n="apply.heading">Apply for a job</h1>
+    <p class="apply__intro" data-i18n="apply.intro" hidden>Takes about 2 minutes.</p>
+    <div class="apply__status" aria-live="polite"></div>
 
-    <section class="job-summary apply__job" aria-label="Job summary" data-i18n-aria-label="apply.summary">
-      <picture class="company-logo job-summary__logo">
-        <source type="image/webp" srcset="assets/img/logos/<%= company.logo %>-64.webp 64w, assets/img/logos/<%= company.logo %>-128.webp 128w" sizes="64px">
-        <img class="company-logo__img" src="assets/img/logos/<%= company.logo %>-64.jpg" srcset="assets/img/logos/<%= company.logo %>-64.jpg 64w, assets/img/logos/<%= company.logo %>-128.jpg 128w" sizes="64px" width="64" height="64" alt="">
-      </picture>
-      <p class="job-summary__title"><a class="job-summary__link" href="job.html"><%= job.title %></a></p>
-      <p class="job-summary__meta"><%= job.company %> · <%= hours %> <span data-i18n="common.hoursPerWeek">h/week</span></p>
-      <p class="job-summary__salary"><%= salary %></p>
-      <p class="job-summary__posted"><time datetime="<%= job.postedAt %>"><%= job.posted %></time></p>
+    <section class="job-summary apply__job" aria-label="Job summary" data-i18n-aria-label="apply.summary" hidden>
+      <span class="company-logo job-summary__logo" data-slot="logo"></span>
+      <p class="job-summary__title"><a class="job-summary__link" href="job.html" data-slot="job-link"></a></p>
+      <p class="job-summary__meta" data-slot="meta"></p>
+      <p class="job-summary__salary" data-slot="salary"></p>
+      <p class="job-summary__posted"><time datetime="" data-slot="posted"></time></p>
     </section>
 
-    <form class="apply-form" action="sent.html" method="<%= formMethod %>">
+    <form class="apply-form" action="sent.html" method="<%= formMethod %>" novalidate hidden>
       <p class="apply-form__note"><span aria-hidden="true">*</span> <span data-i18n="apply.requiredNote">required</span></p>
-      <input type="hidden" name="jobId" value="1">
+      <input type="hidden" name="jobId" value="">
 
       <fieldset class="apply-form__group">
         <legend class="hidden" data-i18n="apply.contactLegend">Contact details</legend>
@@ -69,7 +62,7 @@
 
         <div class="field apply-form__field">
           <label class="field__label" for="email"><span data-i18n="apply.email">Email</span> <span aria-hidden="true">*</span></label>
-          <input class="input field__input" id="email" name="email" type="email" required maxlength="100" autocomplete="email" placeholder="name@mail.com" aria-describedby="email-error">
+          <input class="input field__input" id="email" name="email" type="email" required maxlength="100" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" autocomplete="email" placeholder="name@mail.com" aria-describedby="email-error">
           <p class="field__error" id="email-error" data-i18n="apply.emailError">Enter a valid email, e.g. name@mail.com</p>
         </div>
 
@@ -108,13 +101,17 @@
         <p class="field__error" id="consent-error" data-i18n="apply.consentError">Please confirm to continue</p>
       </div>
 
+      <p class="apply-form__error" role="alert"></p>
+
       <div class="apply-form__actions">
-        <button class="button button--primary" type="submit" data-i18n="apply.send">Send application</button>
-        <a class="button button--outline" href="job.html" data-i18n="apply.cancel">Cancel</a>
+        <button class="button button--primary apply-form__submit" type="submit" data-i18n="apply.send">Send application</button>
+        <a class="button button--outline" href="job.html" data-i18n="apply.cancel" data-slot="cancel">Cancel</a>
       </div>
     </form>
   </main>
 
   <%- include("partials/footer") %>
+  <%- include("partials/status-template") %>
+  <script type="module" src="./js/pages/apply.js"></script>
 </body>
 </html>

@@ -30,6 +30,16 @@ $_action-min: 200px;
     display: contents;
   }
 
+  &__error {
+    @include error-text;
+
+    grid-column: 1 / -1;
+
+    &:empty {
+      display: none;
+    }
+  }
+
   &__actions {
     @include stack(3);
 

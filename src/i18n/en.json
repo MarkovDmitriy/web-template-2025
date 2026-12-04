@@ -7,8 +7,7 @@
     "openRolesCount": {
       "one": "{count} open role",
       "other": "{count} open roles"
-    },
-    "hoursPerWeek": "h/week"
+    }
   },
   "nav": {
     "label": "Main",
@@ -148,7 +147,6 @@
   },
   "apply": {
     "breadcrumb": "Apply",
-    "titlePrefix": "Apply for",
     "intro": "Takes about 2 minutes.",
     "summary": "Job summary",
     "requiredNote": "required",
@@ -172,7 +170,14 @@
     "consent": "I agree to the processing of my personal data",
     "consentError": "Please confirm to continue",
     "send": "Send application",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "metaTitle": "Apply | DevJobs",
+    "heading": "Apply for a job",
+    "title": "Apply for {title}",
+    "pageTitle": "Apply for {title} | DevJobs",
+    "metaDescription": "Apply for {title} at {company}. It takes about 2 minutes.",
+    "sending": "Sending…",
+    "sendError": "Couldn't send your application. Check that the API is running and try again."
   },
   "sent": {
     "metaTitle": "Application sent | DevJobs",
