@@ -4,7 +4,8 @@
     "brand": "DevJobs",
     "tags": "Tags",
     "hoursPerWeek": "h/week",
-    "openRoles": "open roles"
+    "openRoles": "open roles",
+    "hours": "{range} h/week"
   },
   "nav": {
     "label": "Main",
@@ -153,5 +154,24 @@
     "email": "Email",
     "date": "Date",
     "backToJobs": "Back to jobs"
+  },
+  "time": {
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "daysAgo": {
+      "one": "{count} day ago",
+      "other": "{count} days ago"
+    },
+    "weeksAgo": {
+      "one": "{count} week ago",
+      "other": "{count} weeks ago"
+    }
+  },
+  "errors": {
+    "network": "Can't reach the API. Start json-server locally (see the README) and try again.",
+    "timeout": "The API took too long to answer. Try again.",
+    "status": "The API answered with an error ({status}). Try again.",
+    "notFound": "Not found.",
+    "retry": "Try again"
   }
 }
