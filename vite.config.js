@@ -7,6 +7,10 @@ import { companies, companyByName } from "./src/data/companies.js";
 
 const root = resolve(import.meta.dirname, "src");
 
+// Static hosts such as GitHub Pages answer a POST with 405, so forms fall back to GET there.
+// The deploy workflow sets STATIC_HOSTING=true; dev, preview and real servers keep POST.
+const formMethod = process.env.STATIC_HOSTING === "true" ? "get" : "post";
+
 // Vite does not track .ejs partials, so reload the page when one changes.
 const reloadOnPartialChange = {
   name: "reload-on-partial-change",
@@ -28,8 +32,8 @@ const pages = Object.fromEntries(
 
 export default defineConfig({
   root,
-  // Pages are EJS templates, e.g. <%- include('partials/footer') %>. The sample data is available to every page.
-  plugins: [ViteEjsPlugin({ jobs, companies, companyByName }), reloadOnPartialChange],
+  // Pages are EJS templates, e.g. <%- include('partials/footer') %>. The sample data and formMethod are available to every page.
+  plugins: [ViteEjsPlugin({ jobs, companies, companyByName, formMethod }), reloadOnPartialChange],
   // Relative asset URLs, so the build works under any sub-path (e.g. GitHub Pages /web-2026/).
   base: "./",
   publicDir: resolve(import.meta.dirname, "public"),

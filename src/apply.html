@@ -54,7 +54,7 @@
       <p class="job-summary__posted"><time datetime="<%= job.postedAt %>"><%= job.posted %></time></p>
     </section>
 
-    <form class="apply-form" action="sent.html" method="post">
+    <form class="apply-form" action="sent.html" method="<%= formMethod %>">
       <p class="apply-form__note"><span aria-hidden="true">*</span> <span data-i18n="apply.requiredNote">required</span></p>
       <input type="hidden" name="jobId" value="1">
 
