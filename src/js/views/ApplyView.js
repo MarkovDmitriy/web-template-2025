@@ -1,7 +1,7 @@
 import { FormView } from "./FormView.js";
 import { StatusView } from "../components/StatusView.js";
 import { companyLogo } from "../components/CompanyLogo.js";
-import { element, slot } from "../components/template.js";
+import { element, slot, timeElement } from "../components/template.js";
 import { hoursRange, postedAgo, salaryRange } from "../utils/format.js";
 import { t } from "../i18n/I18n.js";
 
@@ -80,8 +80,6 @@ export class ApplyView {
     link.href = href;
     slot(s, "meta").textContent = `${job.company.name} · ${hoursRange(job.hoursMin, job.hoursMax)}`;
     slot(s, "salary").textContent = salaryRange(job.salaryMin, job.salaryMax);
-    const posted = slot(s, "posted");
-    posted.dateTime = job.postedAt;
-    posted.textContent = postedAgo(job.postedAt);
+    slot(s, "posted").replaceChildren(timeElement(job.postedAt, postedAgo(job.postedAt)));
   }
 }

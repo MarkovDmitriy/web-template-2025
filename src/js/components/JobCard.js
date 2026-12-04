@@ -1,4 +1,4 @@
-import { cloneTemplate, element, slot } from "./template.js";
+import { cloneTemplate, element, slot, timeElement } from "./template.js";
 import { companyLogo } from "./CompanyLogo.js";
 import { hoursRange, postedAgo, salaryRange } from "../utils/format.js";
 
@@ -18,9 +18,7 @@ export class JobCard {
     slot(card, "salary-min").content = job.salaryMin;
     slot(card, "salary-max").content = job.salaryMax;
     slot(card, "salary").textContent = salaryRange(job.salaryMin, job.salaryMax);
-    const posted = slot(card, "posted");
-    posted.dateTime = job.postedAt;
-    posted.textContent = postedAgo(job.postedAt);
+    slot(card, "posted").replaceChildren(timeElement(job.postedAt, postedAgo(job.postedAt), "datePosted"));
     return card;
   }
 

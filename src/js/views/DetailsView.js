@@ -2,7 +2,7 @@ import { JobCard } from "../components/JobCard.js";
 import { LikeButton } from "../components/LikeButton.js";
 import { StatusView } from "../components/StatusView.js";
 import { companyLogo } from "../components/CompanyLogo.js";
-import { element, slot } from "../components/template.js";
+import { element, slot, timeElement } from "../components/template.js";
 import { hoursRange, postedAgo, salaryRange } from "../utils/format.js";
 import { t } from "../i18n/I18n.js";
 
@@ -77,7 +77,7 @@ export class DetailsView {
     slot(a, "logo").replaceWith(logo);
     slot(a, "title").textContent = job.title;
     slot(a, "company").textContent = company.name;
-    this.setTime(slot(a, "posted"), job.postedAt);
+    slot(a, "posted").replaceChildren(timeElement(job.postedAt, postedAgo(job.postedAt), "datePosted"));
     slot(a, "tags").replaceChildren(...JobCard.tags(job));
     slot(a, "employment").content = job.hoursAvg >= FULL_TIME_HOURS ? "FULL_TIME" : "PART_TIME";
     a.querySelectorAll(":scope > [data-location]").forEach((node) => node.remove());
@@ -92,7 +92,7 @@ export class DetailsView {
     slot(a, "salary-min").content = job.salaryMin;
     slot(a, "salary-max").content = job.salaryMax;
     slot(a, "salary").textContent = salary;
-    this.setTime(slot(a, "posted-fact"), job.postedAt);
+    slot(a, "posted-fact").replaceChildren(timeElement(job.postedAt, postedAgo(job.postedAt)));
 
     slot(a, "overview").replaceChildren(...job.overview.map((text) => element("p", "", text)));
     slot(a, "requirements").replaceChildren(...job.requirements.map((text) => element("li", "job__requirement", text)));
@@ -106,11 +106,6 @@ export class DetailsView {
     slot(this.applyBar, "bar-salary").textContent = salary;
     slot(this.applyBar, "bar-work-type").textContent = job.workType;
     slot(this.applyBar, "apply").href = `apply.html#/item/${encodeURIComponent(job.id)}`;
-  }
-
-  setTime(node, date) {
-    node.dateTime = date;
-    node.textContent = postedAgo(date);
   }
 
   // Similar jobs are extra: if they fail to load, the section stays hidden.

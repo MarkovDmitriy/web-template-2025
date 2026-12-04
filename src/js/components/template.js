@@ -14,6 +14,16 @@ export function slot(root, name) {
   return root.querySelector(`[data-slot="${name}"]`);
 }
 
+// <time> needs a valid date, so pages hold an empty slot and get the whole element from JS.
+export function timeElement(date, text, itemprop) {
+  const time = element("time", "", text);
+  time.dateTime = date;
+  if (itemprop) {
+    time.setAttribute("itemprop", itemprop);
+  }
+  return time;
+}
+
 export function element(tag, className, text) {
   const node = document.createElement(tag);
   if (className) {

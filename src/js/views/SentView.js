@@ -1,5 +1,5 @@
 import { StatusView } from "../components/StatusView.js";
-import { element, slot } from "../components/template.js";
+import { element, slot, timeElement } from "../components/template.js";
 import { longDate } from "../utils/format.js";
 import { t } from "../i18n/I18n.js";
 
@@ -49,8 +49,6 @@ export class SentView {
     slot(this.card, "company").textContent = job.company.name;
     slot(this.card, "name").textContent = application.name;
     slot(this.card, "email").textContent = application.email;
-    const date = slot(this.card, "date");
-    date.dateTime = application.createdAt;
-    date.textContent = longDate(application.createdAt);
+    slot(this.card, "date").replaceChildren(timeElement(application.createdAt, longDate(application.createdAt)));
   }
 }

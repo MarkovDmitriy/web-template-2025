@@ -39,14 +39,14 @@
     <article class="job" itemscope itemtype="https://schema.org/JobPosting" hidden>
       <header class="job__header">
         <span class="company-logo job__logo" data-slot="logo"></span>
-        <h1 class="job__title" itemprop="title" tabindex="-1" data-slot="title"></h1>
+        <h1 class="job__title" itemprop="title" tabindex="-1" data-slot="title" data-i18n="details.crumb">Job</h1>
         <p class="job__meta">
           <span itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization">
             <span itemprop="name" data-slot="company"></span>
           </span>
           ·
           <span data-i18n="details.posted">Posted</span>
-          <time itemprop="datePosted" datetime="" data-slot="posted"></time>
+          <span data-slot="posted"></span>
         </p>
         <ul class="job__tags" aria-label="Tags" data-i18n-aria-label="common.tags" data-slot="tags"></ul>
         <div class="job__like">
@@ -98,7 +98,7 @@
         </div>
         <div class="job-facts__row">
           <dt class="job-facts__term" data-i18n="details.facts.posted">Posted</dt>
-          <dd class="job-facts__value"><time datetime="" data-slot="posted-fact"></time></dd>
+          <dd class="job-facts__value"><span data-slot="posted-fact"></span></dd>
         </div>
       </dl>
 
@@ -121,7 +121,7 @@
         <h2 class="job__section-title" id="company-title" data-i18n="details.company">Company</h2>
         <div class="company-card">
           <div class="company-card__logo" data-slot="company-logo"></div>
-          <h3 class="company-card__name" data-slot="company-name"></h3>
+          <h3 class="company-card__name" data-slot="company-name" data-i18n="details.company">Company</h3>
           <p class="company-card__meta" data-slot="company-meta"></p>
           <p class="company-card__text" data-slot="company-about"></p>
         </div>
