@@ -94,6 +94,12 @@
     "pagination": {
       "label": "Pagination",
       "next": "Next page"
+    },
+    "loading": "Loading jobs…",
+    "empty": {
+      "title": "No jobs match your filters",
+      "text": "Try another level or work type.",
+      "reset": "Reset filters"
     }
   },
   "details": {
@@ -172,6 +178,7 @@
     "timeout": "The API took too long to answer. Try again.",
     "status": "The API answered with an error ({status}). Try again.",
     "notFound": "Not found.",
-    "retry": "Try again"
+    "retry": "Try again",
+    "loadJobs": "Couldn't load jobs"
   }
 }

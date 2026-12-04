@@ -1,0 +1,40 @@
+@use "../abstracts" as *;
+
+.status {
+  @include surface;
+  @include stack(3, center);
+
+  padding: space(12) space(6);
+  text-align: center;
+
+  &__badge {
+    display: grid;
+    place-items: center;
+    width: rem($status-badge-size);
+    height: rem($status-badge-size);
+    border-radius: radius("full");
+    background: color("surface-soft");
+  }
+
+  &__title {
+    @include text-style("lg", "bold");
+  }
+
+  &__text {
+    @include text-style("sm");
+
+    max-width: 40ch;
+    color: color("text-muted");
+  }
+
+  &--error &__badge {
+    @include text-style("lg", "bold");
+
+    background: color("danger");
+    color: color("on-accent-strong");
+
+    &::before {
+      content: "!";
+    }
+  }
+}

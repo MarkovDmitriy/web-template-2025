@@ -1,0 +1,39 @@
+<template id="job-card-template">
+  <article class="job-card" itemscope itemtype="https://schema.org/JobPosting">
+    <div class="job-card__logo" data-slot="logo"></div>
+
+    <div class="job-card__body">
+      <h3 class="job-card__title">
+        <a class="job-card__link" href="job.html" itemprop="url"><span itemprop="title" data-slot="title"></span></a>
+      </h3>
+
+      <p class="job-card__meta">
+        <span itemprop="hiringOrganization" itemscope itemtype="https://schema.org/Organization">
+          <span itemprop="name" data-slot="company"></span>
+        </span>
+        ·
+        <span itemprop="workHours" data-slot="hours"></span>
+      </p>
+
+      <meta itemprop="employmentType" content="FULL_TIME" data-slot="employment">
+
+      <ul class="job-card__tags" aria-label="Tags" data-i18n-aria-label="common.tags" data-slot="tags"></ul>
+    </div>
+
+    <div class="job-card__footer">
+      <p class="job-card__salary" itemprop="baseSalary" itemscope itemtype="https://schema.org/MonetaryAmount">
+        <meta itemprop="currency" content="USD">
+        <span itemprop="value" itemscope itemtype="https://schema.org/QuantitativeValue">
+          <meta itemprop="minValue" content="" data-slot="salary-min">
+          <meta itemprop="maxValue" content="" data-slot="salary-max">
+          <meta itemprop="unitText" content="MONTH">
+          <span data-slot="salary"></span>
+        </span>
+      </p>
+
+      <p class="job-card__posted">
+        <time itemprop="datePosted" datetime="" data-slot="posted"></time>
+      </p>
+    </div>
+  </article>
+</template>

@@ -1,0 +1,86 @@
+@use "../abstracts" as *;
+
+// Same box and rows as a narrow .job-card, so the list does not jump when jobs arrive.
+.skeleton-card {
+  @include surface;
+  @include logo-size("sm");
+
+  display: grid;
+  grid-template-areas:
+    "logo title"
+    "logo meta"
+    "tags tags"
+    "footer footer";
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: space(2) space(3);
+  height: 100%;
+  padding: space(4);
+  animation: pulse $pulse-duration ease-in-out infinite;
+
+  &__logo {
+    grid-area: logo;
+    width: var(--logo-size);
+    height: var(--logo-size);
+    border-radius: radius("lg");
+    background: color("border");
+  }
+
+  &__bar {
+    height: space(2);
+    border-radius: radius("sm");
+    background: color("border");
+
+    &--title {
+      grid-area: title;
+      align-self: end;
+      width: 70%;
+    }
+
+    &--meta {
+      grid-area: meta;
+      width: 45%;
+    }
+
+    &--tags {
+      grid-area: tags;
+      width: 85%;
+      margin-top: space(3);
+    }
+
+    &--footer {
+      grid-area: footer;
+      width: 35%;
+      margin-top: space(9);
+    }
+  }
+
+  @include query-up($card-wide-min) {
+    @include logo-size("md");
+
+    grid-template-areas:
+      "logo title footer"
+      "logo meta footer"
+      "logo tags footer";
+    grid-template-columns: auto minmax(0, 1fr) 20%;
+    gap: space(4);
+    padding: space(5);
+
+    &__logo {
+      align-self: center;
+    }
+
+    // As tall as a row of tags.
+    &__bar--tags {
+      width: 35%;
+      height: space(7);
+      margin-top: 0;
+      border-radius: radius("full");
+    }
+
+    &__bar--footer {
+      width: 100%;
+      margin-top: 0;
+      align-self: center;
+    }
+  }
+}
