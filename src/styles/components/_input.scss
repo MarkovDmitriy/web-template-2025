@@ -18,7 +18,8 @@ $_chevron-size: 5px;
     @include field-ring("accent");
   }
 
-  &:user-invalid {
+  &:user-invalid,
+  &[aria-invalid="true"] {
     @include field-ring("danger");
   }
 

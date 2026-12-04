@@ -18,7 +18,7 @@ Responses are delayed by 300 ms (`--delay 300`) so loading states are visible.
 ## Queries used by the Jobs page
 | Filter | Query |
 |---|---|
-| Page | `_page=2&_limit=6`; the total is in the `X-Total-Count` header |
+| Position | `_start=12&_limit=6`: 6 jobs from the 13th on; the total is in the `X-Total-Count` header. The page URL keeps the position (`#/list?from=12`), not a page number. |
 | Search | `q=react` (full text) |
 | Work type, level | `workType=Remote&workType=Hybrid` (repeated = any of) |
 | Stack | `stack_like=(^\|,)(React\|Go)(,\|$)`, URL-encoded: one regex for any of the chosen stacks. json-server matches it against the array joined with commas, so the comma boundaries keep `Go` from matching `Django`. Repeated `stack_like` params do not combine. |

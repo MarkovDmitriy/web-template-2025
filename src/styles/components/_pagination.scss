@@ -31,4 +31,13 @@ $_size: 24px;
       color: color("disabled");
     }
   }
+
+  &__gap {
+    @include text-style("sm");
+
+    display: inline-grid;
+    place-items: center;
+    min-height: rem($_size);
+    color: color("text-muted");
+  }
 }

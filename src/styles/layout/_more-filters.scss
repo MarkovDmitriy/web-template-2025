@@ -70,6 +70,12 @@ $_submit-min-width: 180px;
     font-size: font-size("sm");
   }
 
+  &__error {
+    @include error-text;
+
+    grid-column: 1 / -1;
+  }
+
   &__hint {
     @include text-style("xs");
 

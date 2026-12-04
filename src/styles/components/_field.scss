@@ -14,11 +14,9 @@
   }
 
   &__error {
-    @include text-style("xs");
-    @include animate(slide-down, "fast");
+    @include error-text;
 
     display: none;
-    color: color("danger");
   }
 
   &__input:user-invalid ~ &__error,

@@ -245,3 +245,10 @@
 @mixin animate($name, $speed: "slow", $delay: 0ms, $fill: backwards) {
   animation: $name f.duration($speed) v.$easing $delay $fill;
 }
+
+@mixin error-text {
+  @include text-style("xs");
+  @include animate(slide-down, "fast");
+
+  color: c.color("danger");
+}

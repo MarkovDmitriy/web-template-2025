@@ -29,7 +29,7 @@
   <main class="jobs" id="main">
     <div class="jobs__header anim-fade-in">
       <h1 class="jobs__title" data-i18n="jobs.title">Jobs</h1>
-      <p class="jobs__count" role="status"><span class="jobs__count-value">120</span> <span data-i18n="jobs.results">results</span></p>
+      <p class="jobs__count" role="status"></p>
     </div>
 
     <aside class="filters" aria-label="Filters" data-i18n-aria-label="jobs.filters.label">
@@ -87,12 +87,13 @@
                 <legend class="hidden" data-i18n="jobs.filters.hours">Hours per week</legend>
                 <div class="more-filters__field">
                   <label class="more-filters__label" for="hours-min" data-i18n="jobs.filters.hoursFrom">Hours/week from</label>
-                  <input class="input" id="hours-min" name="hmin" type="number" min="0" max="168" placeholder="10" inputmode="numeric">
+                  <input class="input" id="hours-min" name="hmin" type="number" min="0" max="168" placeholder="10" inputmode="numeric" aria-describedby="hours-error">
                 </div>
                 <div class="more-filters__field">
                   <label class="more-filters__label" for="hours-max" data-i18n="jobs.filters.hoursTo">to</label>
-                  <input class="input" id="hours-max" name="hmax" type="number" min="0" max="168" placeholder="20" inputmode="numeric">
+                  <input class="input" id="hours-max" name="hmax" type="number" min="0" max="168" placeholder="20" inputmode="numeric" aria-describedby="hours-error">
                 </div>
+                <p class="more-filters__error" id="hours-error" hidden></p>
                 <div class="more-filters__check">
                   <input class="checkbox" id="hours-strict" name="strict" type="checkbox" value="1" aria-describedby="hours-strict-hint">
                   <label for="hours-strict" data-i18n="jobs.filters.strict">Strict match</label>
@@ -104,31 +105,25 @@
             </div>
           </details>
 
-          <a class="filters__reset" href="jobs.html" data-i18n="jobs.filters.reset">Reset</a>
+          <a class="filters__reset" href="jobs.html#/list" data-i18n="jobs.filters.reset">Reset</a>
         </div>
       </form>
     </aside>
 
     <section class="results" aria-labelledby="results-title">
-      <h2 class="hidden" id="results-title" data-i18n="jobs.resultsTitle">Job results</h2>
-      <ul class="job-list job-list--grid anim-stagger">
-        <% jobs.forEach((job) => { %>
-        <li class="job-list__item anim-slide-up"><%- include("partials/job-card", { job, company: companyByName[job.company] }) %></li>
-        <% }); %>
-      </ul>
+      <h2 class="results__title hidden" id="results-title" tabindex="-1" data-i18n="jobs.resultsTitle">Job results</h2>
+      <div class="results__status" aria-live="polite"></div>
+      <ul class="job-list job-list--grid anim-stagger"></ul>
 
-      <nav class="pagination" aria-label="Pagination" data-i18n-aria-label="jobs.pagination.label">
-        <ul class="pagination__list">
-          <li class="pagination__item"><span class="pagination__link pagination__link--prev pagination__link--disabled" aria-hidden="true">&lt;</span></li>
-          <li class="pagination__item"><a class="pagination__link pagination__link--active" href="jobs.html?page=1" aria-current="page">1</a></li>
-          <li class="pagination__item"><a class="pagination__link" href="jobs.html?page=2">2</a></li>
-          <li class="pagination__item"><a class="pagination__link" href="jobs.html?page=3">3</a></li>
-          <li class="pagination__item"><a class="pagination__link pagination__link--next" href="jobs.html?page=2" aria-label="Next page" data-i18n-aria-label="jobs.pagination.next">&gt;</a></li>
-        </ul>
+      <nav class="pagination" aria-label="Pagination" data-i18n-aria-label="jobs.pagination.label" hidden>
+        <ul class="pagination__list"></ul>
       </nav>
     </section>
   </main>
 
   <%- include("partials/footer") %>
+  <%- include("partials/job-card-template") %>
+  <%- include("partials/status-template") %>
+  <script type="module" src="./js/pages/jobs.js"></script>
 </body>
 </html>

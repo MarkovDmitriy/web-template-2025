@@ -64,7 +64,6 @@
   "jobs": {
     "metaTitle": "Jobs | DevJobs",
     "title": "Jobs",
-    "results": "results",
     "resultsTitle": "Job results",
     "filters": {
       "label": "Filters",
@@ -89,18 +88,25 @@
       "strict": "Strict match",
       "strictHint": "Whole job range must fit inside the filter",
       "show": "Show jobs",
-      "reset": "Reset"
+      "reset": "Reset",
+      "hoursError": "“From” must not be more than “to”."
     },
     "pagination": {
       "label": "Pagination",
-      "next": "Next page"
+      "next": "Next page",
+      "prev": "Previous page"
     },
     "loading": "Loading jobs…",
     "empty": {
       "title": "No jobs match your filters",
       "text": "Try another level or work type.",
       "reset": "Reset filters"
-    }
+    },
+    "count": {
+      "one": "{count} result",
+      "other": "{count} results"
+    },
+    "showAll": "Show all jobs"
   },
   "details": {
     "breadcrumb": "Breadcrumb",
@@ -179,6 +185,8 @@
     "status": "The API answered with an error ({status}). Try again.",
     "notFound": "Not found.",
     "retry": "Try again",
-    "loadJobs": "Couldn't load jobs"
+    "loadJobs": "Couldn't load jobs",
+    "pageNotFound": "Page not found",
+    "pageNotFoundText": "This link doesn't lead to a list of jobs."
   }
 }

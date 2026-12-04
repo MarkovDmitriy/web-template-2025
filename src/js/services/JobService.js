@@ -14,7 +14,7 @@ export class JobService extends ItemService {
   }
 
   static toParams(state) {
-    const params = { _page: state.page, _limit: state.limit, _expand: "company", ...(SORTS[state.sort] ?? SORTS.new) };
+    const params = { _start: state.from, _limit: state.limit, _expand: "company", ...(SORTS[state.sort] ?? SORTS.new) };
     if (state.q) {
       params.q = state.q;
     }

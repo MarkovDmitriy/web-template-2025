@@ -12,7 +12,7 @@ export class ItemService {
     return `/${this.resource}`;
   }
 
-  // json-server sends X-Total-Count only for paginated or limited requests.
+  // json-server sends X-Total-Count only for paged (_page, _start) or limited requests.
   async list(params = {}, { signal } = {}) {
     const key = RequestCache.key(this.path, params);
     const cached = this.cache.get(key);
