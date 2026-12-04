@@ -2,7 +2,8 @@ import dayjs from "dayjs";
 import { i18n, t } from "../i18n/I18n.js";
 
 const money = (value) => new Intl.NumberFormat(i18n.locale, { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
-const number = (value) => new Intl.NumberFormat(i18n.locale).format(value);
+export const formatNumber = (value) => new Intl.NumberFormat(i18n.locale).format(value);
+const number = formatNumber;
 
 export function salaryRange(min, max) {
   return min === max ? money(min) : `${money(min)}–${number(max)}`;

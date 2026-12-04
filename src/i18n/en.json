@@ -4,8 +4,11 @@
     "brand": "DevJobs",
     "tags": "Tags",
     "hoursPerWeek": "h/week",
-    "openRoles": "open roles",
-    "hours": "{range} h/week"
+    "hours": "{range} h/week",
+    "openRolesCount": {
+      "one": "{count} open role",
+      "other": "{count} open roles"
+    }
   },
   "nav": {
     "label": "Main",
@@ -35,13 +38,15 @@
       "title": "DevJobs in numbers",
       "openJobs": "open jobs",
       "startups": "startups",
-      "newToday": "new today"
+      "newThisWeek": "new this week"
     },
     "latest": {
       "title": "Latest jobs",
       "viewAll": "View all",
       "viewAllHidden": " jobs",
-      "showMore": "Show more jobs"
+      "showMore": "Show more jobs",
+      "emptyTitle": "No jobs yet",
+      "emptyText": "New jobs will appear here."
     },
     "companies": {
       "title": "Top companies"

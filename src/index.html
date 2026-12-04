@@ -38,46 +38,39 @@
 
       <nav class="quick-filters intro__filters" aria-label="Popular searches" data-i18n-aria-label="home.popularSearches">
         <ul class="quick-filters__list">
-          <li class="quick-filters__item"><a class="quick-filters__link" href="jobs.html?work=Remote" data-i18n="home.quick.remote">Remote</a></li>
-          <li class="quick-filters__item"><a class="quick-filters__link" href="jobs.html?level=Junior" data-i18n="home.quick.junior">Junior</a></li>
-          <li class="quick-filters__item"><a class="quick-filters__link" href="jobs.html?q=Frontend" data-i18n="home.quick.frontend">Frontend</a></li>
-          <li class="quick-filters__item"><a class="quick-filters__link" href="jobs.html?q=Backend" data-i18n="home.quick.backend">Backend</a></li>
-          <li class="quick-filters__item"><a class="quick-filters__link" href="jobs.html?q=Design" data-i18n="home.quick.design">Design</a></li>
+          <li class="quick-filters__item"><a class="quick-filters__link" href="jobs.html#/list?work=Remote" data-i18n="home.quick.remote">Remote</a></li>
+          <li class="quick-filters__item"><a class="quick-filters__link" href="jobs.html#/list?level=Junior" data-i18n="home.quick.junior">Junior</a></li>
+          <li class="quick-filters__item"><a class="quick-filters__link" href="jobs.html#/list?q=Frontend" data-i18n="home.quick.frontend">Frontend</a></li>
+          <li class="quick-filters__item"><a class="quick-filters__link" href="jobs.html#/list?q=Backend" data-i18n="home.quick.backend">Backend</a></li>
+          <li class="quick-filters__item"><a class="quick-filters__link" href="jobs.html#/list?q=Design" data-i18n="home.quick.design">Design</a></li>
         </ul>
       </nav>
     </section>
 
     <section class="stats" aria-labelledby="stats-title">
       <h2 class="hidden" id="stats-title" data-i18n="home.stats.title">DevJobs in numbers</h2>
-      <ul class="stats__list">
-        <li class="stats__item"><strong class="stats__value">120</strong> <span class="stats__label" data-i18n="home.stats.openJobs">open jobs</span></li>
-        <li class="stats__item"><strong class="stats__value">45</strong> <span class="stats__label" data-i18n="home.stats.startups">startups</span></li>
-        <li class="stats__item"><strong class="stats__value">12</strong> <span class="stats__label" data-i18n="home.stats.newToday">new today</span></li>
+      <ul class="stats__list" aria-busy="true">
+        <li class="stats__item"><strong class="stats__value" data-stat="jobs">–</strong> <span class="stats__label" data-i18n="home.stats.openJobs">open jobs</span></li>
+        <li class="stats__item"><strong class="stats__value" data-stat="companies">–</strong> <span class="stats__label" data-i18n="home.stats.startups">startups</span></li>
+        <li class="stats__item"><strong class="stats__value" data-stat="fresh">–</strong> <span class="stats__label" data-i18n="home.stats.newThisWeek">new this week</span></li>
       </ul>
     </section>
 
     <section class="latest-jobs" aria-labelledby="latest-jobs-title">
       <div class="latest-jobs__header">
-        <h2 class="latest-jobs__title" id="latest-jobs-title" data-i18n="home.latest.title">Latest jobs</h2>
+        <h2 class="latest-jobs__title" id="latest-jobs-title" tabindex="-1" data-i18n="home.latest.title">Latest jobs</h2>
         <a class="latest-jobs__all" href="jobs.html"><span data-i18n="home.latest.viewAll">View all</span><span class="hidden" data-i18n="home.latest.viewAllHidden"> jobs</span></a>
       </div>
 
-      <ul class="job-list anim-stagger">
-        <% jobs.slice(0, 4).forEach((job) => { %>
-        <li class="job-list__item anim-slide-up"><%- include("partials/job-card", { job, company: companyByName[job.company] }) %></li>
-        <% }); %>
-      </ul>
+      <div class="latest-jobs__status" aria-live="polite"></div>
+      <ul class="job-list anim-stagger"></ul>
 
       <a class="button button--outline latest-jobs__more" href="jobs.html" data-i18n="home.latest.showMore">Show more jobs</a>
     </section>
 
     <section class="companies" aria-labelledby="companies-title">
       <h2 class="companies__title" id="companies-title" data-i18n="home.companies.title">Top companies</h2>
-      <ul class="companies__list">
-        <% companies.forEach((company) => { %>
-        <li class="companies__item"><%- include("partials/company-tile", { company }) %></li>
-        <% }); %>
-      </ul>
+      <ul class="companies__list"></ul>
     </section>
 
     <section class="how-it-works" aria-labelledby="how-it-works-title">
@@ -106,5 +99,9 @@
   </main>
 
   <%- include("partials/footer") %>
+  <%- include("partials/job-card-template") %>
+  <%- include("partials/company-tile-template") %>
+  <%- include("partials/status-template") %>
+  <script type="module" src="./js/pages/home.js"></script>
 </body>
 </html>
