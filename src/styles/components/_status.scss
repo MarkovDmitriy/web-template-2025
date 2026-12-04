@@ -27,6 +27,10 @@
     color: color("text-muted");
   }
 
+  &--loading &__badge {
+    animation: pulse $pulse-duration ease-in-out infinite;
+  }
+
   &--error &__badge {
     @include text-style("lg", "bold");
 

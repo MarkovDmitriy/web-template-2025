@@ -1,0 +1,37 @@
+@use "../abstracts" as *;
+
+.like-button {
+  @include pill(space(1.5), space(3.5));
+  @include text-style("sm", "medium");
+  @include transition(background-color, border-color, color);
+
+  gap: space(1.5);
+  border-color: color("border");
+  background: color("surface");
+  color: color("text");
+  cursor: pointer;
+
+  &__icon::before {
+    content: "♡";
+    color: color("danger");
+  }
+
+  &[aria-pressed="true"] {
+    border-color: color("danger");
+    background: color("ring-danger");
+  }
+
+  &[aria-pressed="true"] &__icon::before {
+    content: "♥";
+  }
+
+  &__error {
+    @include error-text;
+
+    margin-top: space(1.5);
+
+    &:empty {
+      display: none;
+    }
+  }
+}

@@ -3,12 +3,12 @@
     "skipLink": "Skip to content",
     "brand": "DevJobs",
     "tags": "Tags",
-    "hoursPerWeek": "h/week",
     "hours": "{range} h/week",
     "openRolesCount": {
       "one": "{count} open role",
       "other": "{count} open roles"
-    }
+    },
+    "hoursPerWeek": "h/week"
   },
   "nav": {
     "label": "Main",
@@ -131,7 +131,20 @@
     },
     "perMonth": "per month",
     "applyNow": "Apply now",
-    "applyBar": "Apply for this job"
+    "applyBar": "Apply for this job",
+    "metaTitle": "Job details | DevJobs",
+    "pageTitle": "{title} at {company} | DevJobs",
+    "metaDescription": "{title} at {company}: {salary} per month.",
+    "crumb": "Job",
+    "loading": "Loading job…",
+    "like": {
+      "one": "Like this job, {count} like",
+      "other": "Like this job, {count} likes"
+    },
+    "likeError": "Couldn't save your like. Try again.",
+    "notFoundTitle": "Job not found",
+    "notFoundText": "It may have been filled, or the link is wrong.",
+    "browseJobs": "Browse jobs"
   },
   "apply": {
     "breadcrumb": "Apply",
@@ -192,6 +205,7 @@
     "retry": "Try again",
     "loadJobs": "Couldn't load jobs",
     "pageNotFound": "Page not found",
-    "pageNotFoundText": "This link doesn't lead to a list of jobs."
+    "pageNotFoundText": "This link doesn't lead to a list of jobs.",
+    "loadJob": "Couldn't load this job"
   }
 }

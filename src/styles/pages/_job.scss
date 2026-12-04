@@ -11,11 +11,26 @@ $_bullet-top: 0.55em;
     display: none;
   }
 
+  // Mobile: the like button shares the logo's row, on the right.
   &__header {
     @include logo-size("lg");
 
     display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: space(3);
+  }
+
+  &__title,
+  &__meta,
+  &__tags {
+    grid-column: 1 / -1;
+  }
+
+  &__like {
+    grid-row: 1;
+    grid-column: 2;
+    align-self: center;
+    text-align: end;
   }
 
   &__meta {
@@ -70,12 +85,23 @@ $_bullet-top: 0.55em;
     &__header {
       @include logo-size("xl");
 
-      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-columns: auto minmax(0, 1fr) auto;
       gap: space(1.5) space(4);
     }
 
+    &__title,
+    &__meta,
+    &__tags {
+      grid-column: 2;
+    }
+
+    &__like {
+      grid-row: 1 / span 3;
+      grid-column: 3;
+    }
+
     &__logo {
-      grid-row: span 3;
+      grid-row: 1 / span 3;
       border-radius: radius("xl");
     }
 

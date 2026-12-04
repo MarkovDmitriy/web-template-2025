@@ -3,7 +3,8 @@
 const FOCUSABLE = "a[href], button, input, select, textarea, summary, [tabindex]";
 
 export class HashRouter {
-  constructor(routes, { fallback = "/", notFound } = {}) {
+  // Without a fallback, a page opened with no route counts as not found.
+  constructor(routes, { fallback = null, notFound } = {}) {
     this.routes = routes.map(({ path, handler }) => ({
       handler,
       keys: [...path.matchAll(/:(\w+)/g)].map(([, key]) => key),
@@ -31,8 +32,13 @@ export class HashRouter {
   resolve() {
     const route = this.current();
     if (!route) {
-      if (!window.location.hash) {
+      if (window.location.hash) {
+        return;
+      }
+      if (this.fallback) {
         this.navigate(this.fallback, { replace: true });
+      } else {
+        this.notFound?.("");
       }
       return;
     }

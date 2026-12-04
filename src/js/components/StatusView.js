@@ -1,15 +1,20 @@
 import { cloneTemplate, element, slot } from "./template.js";
 import { t } from "../i18n/I18n.js";
 
-// Loading, empty and error states of one list. While loading, the list holds skeleton
-// cards (hidden from screen readers) and `host`, a polite live region, announces it.
+// Loading, empty and error states of a list or a page. While a list loads, it holds
+// skeleton cards (hidden from screen readers) and `host`, a polite live region, announces it.
+// Without a list, the loading state is a status card.
 export class StatusView {
-  constructor({ host, list }) {
+  constructor({ host, list = null }) {
     this.host = host;
     this.list = list;
   }
 
-  loading({ label, count }) {
+  loading({ label, count = 0 }) {
+    if (!this.list) {
+      this.host.replaceChildren(this.card({ title: label, text: "", tone: "loading" }));
+      return;
+    }
     this.list.setAttribute("aria-busy", "true");
     this.list.replaceChildren(
       ...Array.from({ length: count }, () => {
@@ -35,13 +40,13 @@ export class StatusView {
   }
 
   done() {
-    this.list.removeAttribute("aria-busy");
+    this.list?.removeAttribute("aria-busy");
     this.host.replaceChildren();
   }
 
   show(card, action) {
-    this.list.removeAttribute("aria-busy");
-    this.list.replaceChildren();
+    this.list?.removeAttribute("aria-busy");
+    this.list?.replaceChildren();
     if (action) {
       card.append(action);
     }
@@ -53,6 +58,7 @@ export class StatusView {
     card.classList.add(`status--${tone}`, "anim-appear");
     slot(card, "title").textContent = title;
     slot(card, "text").textContent = text;
+    slot(card, "text").hidden = !text;
     return card;
   }
 }
