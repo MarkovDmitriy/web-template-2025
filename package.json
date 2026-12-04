@@ -4,12 +4,13 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev:vite": "concurrently \"vite\" \"json-server --watch api/db.json --routes api/routes.json --port 5174\"",
+    "dev:vite": "concurrently \"vite\" \"json-server --watch api/db.json --port 5174 --delay 300\"",
     "build:vite": "npm run lint && vite build",
     "preview:vite": "npm run lint && vite preview",
     "lint": "npm run lint:js && npm run lint:styles",
     "lint:js": "eslint .",
-    "lint:styles": "stylelint \"src/**/*.scss\""
+    "lint:styles": "stylelint \"src/**/*.scss\"",
+    "seed": "node api/seed.js"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

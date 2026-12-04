@@ -20,7 +20,7 @@ export default [
     }
   },
   {
-    files: ["*.config.js"],
+    files: ["*.config.js", "api/**/*.js"],
     languageOptions: { globals: { ...globals.node } }
   }
 ];

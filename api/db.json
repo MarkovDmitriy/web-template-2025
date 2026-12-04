@@ -1,584 +1,1698 @@
 {
-  "test_items": [
+  "jobs": [
     {
       "id": 1,
-      "title": "TestTitle1",
-      "category": "Test category",
-      "price": 1000
+      "title": "Frontend Developer (React)",
+      "companyId": 1,
+      "workType": "Remote",
+      "level": "Middle",
+      "stack": [
+        "React",
+        "TypeScript"
+      ],
+      "salaryMin": 3000,
+      "salaryMax": 4500,
+      "hoursMin": 30,
+      "hoursMax": 40,
+      "hoursAvg": 35,
+      "postedAt": "2026-12-02",
+      "likes": 24,
+      "countries": [
+        "Ukraine",
+        "Poland"
+      ],
+      "overview": [
+        "Nova Labs is building a collaborative analytics tool for small product teams. As a frontend developer you will own the main dashboard: from component architecture to performance and accessibility.",
+        "You will work closely with a designer and two backend engineers, ship features every week and take part in planning and code review."
+      ],
+      "requirements": [
+        "3+ years of commercial React experience",
+        "TypeScript and modern tooling",
+        "Experience with REST / GraphQL APIs",
+        "Comfortable with code review and tests",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Remote-first",
+        "Flexible hours",
+        "Equity",
+        "Learning budget"
+      ]
     },
     {
       "id": 2,
-      "title": "TestTitle2",
-      "category": "Test category",
-      "price": 2000
+      "title": "Go Backend Engineer",
+      "companyId": 2,
+      "workType": "Hybrid",
+      "level": "Senior",
+      "stack": [
+        "Go",
+        "PostgreSQL"
+      ],
+      "salaryMin": 4000,
+      "salaryMax": 6000,
+      "hoursMin": 40,
+      "hoursMax": 40,
+      "hoursAvg": 40,
+      "postedAt": "2026-12-04",
+      "likes": 24,
+      "countries": [
+        "Ukraine"
+      ],
+      "overview": [
+        "Kyiv Cloud is running a managed cloud platform for Ukrainian businesses. As a Go backend engineer you will design the services behind the product and keep them fast and reliable.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "5+ years of commercial Go experience",
+        "Solid SQL and PostgreSQL",
+        "Experience with REST and gRPC APIs",
+        "Docker and CI pipelines",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Hybrid schedule",
+        "Flexible hours",
+        "Learning budget",
+        "Mentoring"
+      ]
     },
     {
       "id": 3,
-      "title": "TestTitle3",
-      "category": "Test category",
-      "price": 3000
+      "title": "UI/UX Designer",
+      "companyId": 3,
+      "workType": "Remote",
+      "level": "Middle",
+      "stack": [
+        "Figma",
+        "Research"
+      ],
+      "salaryMin": 2500,
+      "salaryMax": 3500,
+      "hoursMin": 20,
+      "hoursMax": 30,
+      "hoursAvg": 25,
+      "postedAt": "2026-12-01",
+      "likes": 111,
+      "countries": [
+        "Ukraine",
+        "Poland",
+        "Germany"
+      ],
+      "overview": [
+        "Pixelforge is designing and building websites and apps for European startups. As a UI/UX designer you will shape new features from user interviews to polished Figma prototypes.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "3+ years of commercial product design experience",
+        "A portfolio with shipped products",
+        "Design systems in Figma",
+        "User research and usability testing",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Remote-first",
+        "Flexible hours",
+        "Equity",
+        "Sport compensation"
+      ]
     },
     {
       "id": 4,
-      "title": "TestTitle4",
-      "category": "Test category",
-      "price": 4000
+      "title": "QA Automation Engineer",
+      "companyId": 4,
+      "workType": "Onsite",
+      "level": "Junior",
+      "stack": [
+        "Python",
+        "Selenium"
+      ],
+      "salaryMin": 1500,
+      "salaryMax": 2200,
+      "hoursMin": 10,
+      "hoursMax": 15,
+      "hoursAvg": 12.5,
+      "postedAt": "2026-11-29",
+      "likes": 34,
+      "countries": [
+        "Ukraine"
+      ],
+      "overview": [
+        "TestHive is testing fintech and e-commerce products for clients in the EU. As a QA automation engineer you will build and maintain the automated test suite for web and API.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "1+ years of commercial test automation experience",
+        "Python or TypeScript for tests",
+        "Selenium or Playwright",
+        "Testing REST APIs",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Office in the city centre",
+        "Free lunches",
+        "Health insurance"
+      ]
     },
     {
       "id": 5,
-      "title": "TestTitle5",
-      "category": "Test category",
-      "price": 5000
+      "title": "DevOps Engineer",
+      "companyId": 5,
+      "workType": "Remote",
+      "level": "Senior",
+      "stack": [
+        "Kubernetes",
+        "AWS"
+      ],
+      "salaryMin": 4500,
+      "salaryMax": 6500,
+      "hoursMin": 40,
+      "hoursMax": 40,
+      "hoursAvg": 40,
+      "postedAt": "2026-11-27",
+      "likes": 55,
+      "countries": [
+        "Ukraine",
+        "Germany",
+        "United Kingdom"
+      ],
+      "overview": [
+        "Cloudway is making deployments boring for hundreds of engineering teams. As a DevOps engineer you will run the infrastructure and make releases fast and safe.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "5+ years of commercial DevOps experience",
+        "Kubernetes in production",
+        "Terraform or another IaC tool",
+        "Monitoring with Prometheus and Grafana",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Remote-first",
+        "Flexible hours",
+        "Learning budget",
+        "Paid conferences"
+      ]
     },
     {
       "id": 6,
-      "title": "TestTitle6",
-      "category": "Test category",
-      "price": 6000
+      "title": "Product Manager",
+      "companyId": 6,
+      "workType": "Hybrid",
+      "level": "Middle",
+      "stack": [
+        "Roadmap",
+        "Analytics"
+      ],
+      "salaryMin": 3500,
+      "salaryMax": 5000,
+      "hoursMin": 30,
+      "hoursMax": 40,
+      "hoursAvg": 35,
+      "postedAt": "2026-11-27",
+      "likes": 24,
+      "countries": [
+        "Poland"
+      ],
+      "overview": [
+        "Startly is helping first-time founders plan and launch their products. As a product manager you will decide what the team builds next and measure whether it worked.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "3+ years of commercial product management experience",
+        "Product discovery and roadmapping",
+        "Working with analytics and experiments",
+        "Clear written communication",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Hybrid schedule",
+        "Flexible hours",
+        "Learning budget",
+        "Health insurance"
+      ]
     },
     {
       "id": 7,
-      "title": "TestTitle7",
-      "category": "Test category",
-      "price": 7000
+      "title": "Junior Python Developer",
+      "companyId": 3,
+      "workType": "Hybrid",
+      "level": "Junior",
+      "stack": [
+        "Python",
+        "Django"
+      ],
+      "salaryMin": 1250,
+      "salaryMax": 3250,
+      "hoursMin": 10,
+      "hoursMax": 15,
+      "hoursAvg": 12.5,
+      "postedAt": "2026-11-08",
+      "likes": 19,
+      "countries": [
+        "Poland"
+      ],
+      "overview": [
+        "Pixelforge is designing and building websites and apps for European startups. As a Python developer you will build backend features and data pipelines in Python.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "1+ years of commercial Python experience",
+        "Django or FastAPI",
+        "Solid SQL",
+        "Writing tests with pytest",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Hybrid schedule",
+        "Flexible hours",
+        "Learning budget"
+      ]
     },
     {
       "id": 8,
-      "title": "TestTitle8",
-      "category": "Test category",
-      "price": 8000
-    }
-  ],
-  "t1_assets": [
-    {
-      "id": 1,
-      "symbol": "BTC",
-      "name": "Bitcoin",
-      "price": 64000,
-      "change24h": -0.8,
-      "marketCap": 1250000000000,
-      "featured": true
-    },
-    {
-      "id": 2,
-      "symbol": "ETH",
-      "name": "Ethereum",
-      "price": 3200,
-      "change24h": 1.2,
-      "marketCap": 400000000000,
-      "featured": false
-    }
-  ],
-  "t1_transactions": [
-    {
-      "id": 1,
-      "assetId": 1,
-      "type": "buy",
-      "qty": 0.01,
-      "price": 63000,
-      "date": "2025-08-15"
-    },
-    {
-      "id": 2,
-      "assetId": 2,
-      "type": "sell",
-      "qty": 0.5,
-      "price": 3100,
-      "date": "2025-08-20"
-    }
-  ],
-  "t1_watchlist": [
-    {
-      "id": 1,
-      "assetId": 1,
-      "userId": 1
-    },
-    {
-      "id": 2,
-      "assetId": 2,
-      "userId": 1
-    }
-  ],
-  "t2_prompts": [
-    {
-      "id": 1,
-      "title": "SEO Blog Writer",
-      "price": 9,
-      "rating": 4.7,
-      "tags": [
-        "seo",
-        "blog"
+      "title": "Java Engineer",
+      "companyId": 8,
+      "workType": "Hybrid",
+      "level": "Middle",
+      "stack": [
+        "Java",
+        "Spring"
       ],
-      "authorId": 1,
-      "createdAt": "2025-07-10"
-    },
-    {
-      "id": 2,
-      "title": "Code Review Helper",
-      "price": 12,
-      "rating": 4.5,
-      "tags": [
-        "code",
-        "review"
+      "salaryMin": 3250,
+      "salaryMax": 4750,
+      "hoursMin": 10,
+      "hoursMax": 15,
+      "hoursAvg": 12.5,
+      "postedAt": "2026-11-09",
+      "likes": 79,
+      "countries": [
+        "Ukraine"
       ],
-      "authorId": 2,
-      "createdAt": "2025-07-20"
-    }
-  ],
-  "t2_authors": [
-    {
-      "id": 1,
-      "name": "Alice",
-      "avatar": "alice.png"
-    },
-    {
-      "id": 2,
-      "name": "Bob",
-      "avatar": "bob.png"
-    }
-  ],
-  "t2_orders": [
-    {
-      "id": 1,
-      "userId": 1,
-      "promptIds": [
-        1
+      "overview": [
+        "Greenbyte is measuring the energy use of buildings in real time. As a Java engineer you will develop and scale the core services of the platform.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
       ],
-      "total": 9,
-      "date": "2025-08-01"
-    }
-  ],
-  "t2_reviews": [
-    {
-      "id": 1,
-      "promptId": 1,
-      "userId": 1,
-      "text": "Great!",
-      "rating": 5,
-      "date": "2025-08-02"
-    }
-  ],
-  "t3_projects": [
-    {
-      "id": 1,
-      "name": "Acme Website",
-      "clientId": 1,
-      "active": true
-    },
-    {
-      "id": 2,
-      "name": "Mobile App",
-      "clientId": 2,
-      "active": true
-    }
-  ],
-  "t3_timeEntries": [
-    {
-      "id": 1,
-      "projectId": 1,
-      "userId": 1,
-      "minutes": 90,
-      "note": "Landing page",
-      "date": "2025-08-21"
-    },
-    {
-      "id": 2,
-      "projectId": 2,
-      "userId": 1,
-      "minutes": 60,
-      "note": "Auth flow",
-      "date": "2025-08-22"
-    }
-  ],
-  "t3_clients": [
-    {
-      "id": 1,
-      "name": "Acme Inc."
-    },
-    {
-      "id": 2,
-      "name": "Globex"
-    }
-  ],
-  "t3_users": [
-    {
-      "id": 1,
-      "name": "Jane Doe",
-      "email": "jane@example.com"
-    }
-  ],
-  "t4_services": [
-    {
-      "id": 1,
-      "title": "Architecture Review",
-      "price": 1999
-    },
-    {
-      "id": 2,
-      "title": "Cloud Migration",
-      "price": 4999
-    }
-  ],
-  "t4_cases": [
-    {
-      "id": 1,
-      "serviceId": 1,
-      "title": "Monolith to Microservices",
-      "industry": "FinTech",
-      "rating": 4.8
-    },
-    {
-      "id": 2,
-      "serviceId": 2,
-      "title": "On-prem to AWS",
-      "industry": "E-commerce",
-      "rating": 4.6
-    }
-  ],
-  "t4_team": [
-    {
-      "id": 1,
-      "name": "Consultant A",
-      "role": "Solutions Architect"
-    },
-    {
-      "id": 2,
-      "name": "Consultant B",
-      "role": "Cloud Engineer"
-    }
-  ],
-  "t4_contacts": [
-    {
-      "id": 1,
-      "name": "Victor",
-      "email": "victor@example.com",
-      "message": "Need help",
-      "date": "2025-08-28"
-    }
-  ],
-  "t5_courses": [
-    {
-      "id": 1,
-      "title": "JS for Beginners",
-      "categoryId": 1,
-      "instructorId": 1,
-      "rating": 4.6,
-      "price": 29
-    },
-    {
-      "id": 2,
-      "title": "CSS Mastery",
-      "categoryId": 1,
-      "instructorId": 2,
-      "rating": 4.8,
-      "price": 19
-    }
-  ],
-  "t5_instructors": [
-    {
-      "id": 1,
-      "name": "John Smith"
-    },
-    {
-      "id": 2,
-      "name": "Mary Johnson"
-    }
-  ],
-  "t5_categories": [
-    {
-      "id": 1,
-      "name": "Web Development"
-    },
-    {
-      "id": 2,
-      "name": "Data Science"
-    }
-  ],
-  "t5_reviews": [
-    {
-      "id": 1,
-      "courseId": 1,
-      "userId": 1,
-      "text": "Nice course",
-      "rating": 5,
-      "date": "2025-08-15"
-    }
-  ],
-  "t5_enrollments": [
-    {
-      "id": 1,
-      "courseId": 1,
-      "userId": 1,
-      "date": "2025-08-16"
-    }
-  ],
-  "t6_articles": [
-    {
-      "id": 1,
-      "title": "New AI model",
-      "sourceId": 1,
-      "topicId": 1,
-      "date": "2025-09-01",
-      "tags": [
-        "ai",
-        "ml"
+      "requirements": [
+        "3+ years of commercial Java experience",
+        "Spring Boot",
+        "Messaging with Kafka or RabbitMQ",
+        "Clean code and code review",
+        "English B1 or higher"
       ],
-      "bookmarked": false
-    },
-    {
-      "id": 2,
-      "title": "Ethics in AI",
-      "sourceId": 2,
-      "topicId": 2,
-      "date": "2025-09-02",
-      "tags": [
-        "ethics"
-      ],
-      "bookmarked": true
-    }
-  ],
-  "t6_sources": [
-    {
-      "id": 1,
-      "name": "AI Times"
-    },
-    {
-      "id": 2,
-      "name": "Tech Daily"
-    }
-  ],
-  "t6_topics": [
-    {
-      "id": 1,
-      "name": "Models"
-    },
-    {
-      "id": 2,
-      "name": "Ethics"
-    }
-  ],
-  "t6_bookmarks": [
-    {
-      "id": 1,
-      "articleId": 2,
-      "userId": 1,
-      "date": "2025-09-03"
-    }
-  ],
-  "t7_tools": [
-    {
-      "id": 1,
-      "name": "Regex Tester",
-      "categoryId": 1,
-      "stars": 120,
-      "tags": [
-        "regex",
-        "testing"
+      "benefits": [
+        "Hybrid schedule",
+        "Flexible hours",
+        "Health insurance",
+        "Sport compensation"
       ]
     },
     {
-      "id": 2,
-      "name": "JSON Formatter",
-      "categoryId": 1,
-      "stars": 220,
-      "tags": [
-        "json",
-        "format"
+      "id": 9,
+      "title": "Full-stack Developer",
+      "companyId": 7,
+      "workType": "Onsite",
+      "level": "Middle",
+      "stack": [
+        "React",
+        "Node.js"
+      ],
+      "salaryMin": 3750,
+      "salaryMax": 5250,
+      "hoursMin": 30,
+      "hoursMax": 40,
+      "hoursAvg": 35,
+      "postedAt": "2026-10-21",
+      "likes": 14,
+      "countries": [
+        "Germany"
+      ],
+      "overview": [
+        "Datalane is turning logistics data into daily decisions for retailers. As a full-stack developer you will ship features end to end, from the database to the interface.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "3+ years of commercial web development experience",
+        "React and TypeScript",
+        "Node.js and PostgreSQL",
+        "Comfortable with code review and tests",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Office in the city centre",
+        "Free lunches",
+        "Paid conferences",
+        "Mentoring"
       ]
-    }
-  ],
-  "t7_categories": [
-    {
-      "id": 1,
-      "name": "Utilities"
     },
     {
-      "id": 2,
-      "name": "Security"
-    }
-  ],
-  "t7_snippets": [
-    {
-      "id": 1,
-      "toolId": 1,
-      "title": "Email regex",
-      "code": "/^\\S+@\\S+\\.\\S+$/"
+      "id": 10,
+      "title": "Senior Node.js Backend Developer",
+      "companyId": 5,
+      "workType": "Onsite",
+      "level": "Senior",
+      "stack": [
+        "Node.js",
+        "AWS"
+      ],
+      "salaryMin": 4000,
+      "salaryMax": 5250,
+      "hoursMin": 30,
+      "hoursMax": 40,
+      "hoursAvg": 35,
+      "postedAt": "2026-11-21",
+      "likes": 59,
+      "countries": [
+        "Poland"
+      ],
+      "overview": [
+        "Cloudway is making deployments boring for hundreds of engineering teams. As a Node.js backend developer you will build the APIs and integrations the product relies on.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "5+ years of commercial Node.js experience",
+        "TypeScript on the server",
+        "REST API design",
+        "AWS Lambda or containers",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Office in the city centre",
+        "Free lunches",
+        "Equity"
+      ]
     },
     {
-      "id": 2,
-      "toolId": 2,
-      "title": "Pretty print",
-      "code": "JSON.stringify(obj, null, 2)"
-    }
-  ],
-  "t8_markets": [
-    {
-      "id": 1,
-      "name": "Spot"
-    },
-    {
-      "id": 2,
-      "name": "Futures"
-    }
-  ],
-  "t8_pairs": [
-    {
-      "id": 1,
-      "marketId": 1,
-      "symbol": "BTC/USDT",
-      "price": 64000,
-      "change24h": -0.6
-    },
-    {
-      "id": 2,
-      "marketId": 1,
-      "symbol": "ETH/USDT",
-      "price": 3200,
-      "change24h": 1.1
-    }
-  ],
-  "t8_orders": [
-    {
-      "id": 1,
-      "pairId": 1,
-      "side": "buy",
-      "qty": 0.002,
-      "price": 63500,
-      "status": "filled",
-      "date": "2025-09-04"
-    },
-    {
-      "id": 2,
-      "pairId": 2,
-      "side": "sell",
-      "qty": 0.1,
-      "price": 3250,
-      "status": "open",
-      "date": "2025-09-05"
-    }
-  ],
-  "t8_balances": [
-    {
-      "id": 1,
-      "asset": "USDT",
-      "amount": 1000,
-      "userId": 1
-    },
-    {
-      "id": 2,
-      "asset": "BTC",
-      "amount": 0.01,
-      "userId": 1
-    }
-  ],
-  "t8_trades": [
-    {
-      "id": 1,
-      "orderId": 1,
-      "pairId": 1,
-      "price": 63500,
-      "qty": 0.002,
-      "date": "2025-09-04"
-    }
-  ],
-  "t9_jobs": [
-    {
-      "id": 1,
-      "title": "Frontend Developer",
+      "id": 11,
+      "title": "Junior Data Analyst",
       "companyId": 1,
-      "location": "Remote",
-      "salary": 3000,
-      "tags": [
-        "react",
-        "css"
+      "workType": "Remote",
+      "level": "Junior",
+      "stack": [
+        "SQL",
+        "Python"
       ],
-      "date": "2025-08-29"
+      "salaryMin": 1500,
+      "salaryMax": 2000,
+      "hoursMin": 20,
+      "hoursMax": 30,
+      "hoursAvg": 25,
+      "postedAt": "2026-11-26",
+      "likes": 13,
+      "countries": [
+        "Poland",
+        "Germany",
+        "Ukraine"
+      ],
+      "overview": [
+        "Nova Labs is building a collaborative analytics tool for small product teams. As a data analyst you will find answers in product data and share them with the team.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "1+ years of commercial analytics experience",
+        "Advanced SQL",
+        "Python for analysis",
+        "Dashboards in Looker or Metabase",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Remote-first",
+        "Flexible hours",
+        "Equity",
+        "Learning budget"
+      ]
     },
     {
-      "id": 2,
-      "title": "Backend Engineer",
+      "id": 12,
+      "title": "Senior Vue.js Developer",
+      "companyId": 5,
+      "workType": "Onsite",
+      "level": "Senior",
+      "stack": [
+        "Vue",
+        "TypeScript"
+      ],
+      "salaryMin": 4750,
+      "salaryMax": 6500,
+      "hoursMin": 35,
+      "hoursMax": 40,
+      "hoursAvg": 37.5,
+      "postedAt": "2026-11-12",
+      "likes": 30,
+      "countries": [
+        "Germany"
+      ],
+      "overview": [
+        "Cloudway is making deployments boring for hundreds of engineering teams. As a Vue.js developer you will build the customer-facing web app with Vue and TypeScript.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "5+ years of commercial Vue experience",
+        "Vue 3 and Pinia",
+        "TypeScript and modern tooling",
+        "Accessible, responsive layouts",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Office in the city centre",
+        "Free lunches",
+        "Health insurance",
+        "Paid conferences"
+      ]
+    },
+    {
+      "id": 13,
+      "title": "Mobile Developer (Flutter)",
+      "companyId": 5,
+      "workType": "Hybrid",
+      "level": "Middle",
+      "stack": [
+        "Flutter",
+        "Dart"
+      ],
+      "salaryMin": 3750,
+      "salaryMax": 4250,
+      "hoursMin": 20,
+      "hoursMax": 20,
+      "hoursAvg": 20,
+      "postedAt": "2026-12-04",
+      "likes": 114,
+      "countries": [
+        "Poland"
+      ],
+      "overview": [
+        "Cloudway is making deployments boring for hundreds of engineering teams. As a Flutter developer you will build the mobile app for iOS and Android from one codebase.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "3+ years of commercial Flutter experience",
+        "Flutter and Dart",
+        "Publishing to the App Store and Google Play",
+        "State management with Bloc or Riverpod",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Hybrid schedule",
+        "Flexible hours",
+        "Learning budget"
+      ]
+    },
+    {
+      "id": 14,
+      "title": "Product Designer",
+      "companyId": 4,
+      "workType": "Hybrid",
+      "level": "Middle",
+      "stack": [
+        "Figma",
+        "Prototyping"
+      ],
+      "salaryMin": 3750,
+      "salaryMax": 5000,
+      "hoursMin": 10,
+      "hoursMax": 15,
+      "hoursAvg": 12.5,
+      "postedAt": "2026-10-25",
+      "likes": 4,
+      "countries": [
+        "Ukraine"
+      ],
+      "overview": [
+        "TestHive is testing fintech and e-commerce products for clients in the EU. As a product designer you will design flows that make complex data easy to read.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "3+ years of commercial product design experience",
+        "A portfolio with web apps",
+        "Prototyping and handoff in Figma",
+        "Working closely with developers",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Hybrid schedule",
+        "Flexible hours",
+        "Learning budget",
+        "Paid conferences"
+      ]
+    },
+    {
+      "id": 15,
+      "title": "Junior Frontend Developer (React)",
+      "companyId": 1,
+      "workType": "Remote",
+      "level": "Junior",
+      "stack": [
+        "React",
+        "TypeScript"
+      ],
+      "salaryMin": 1750,
+      "salaryMax": 2500,
+      "hoursMin": 40,
+      "hoursMax": 40,
+      "hoursAvg": 40,
+      "postedAt": "2026-11-10",
+      "likes": 112,
+      "countries": [
+        "Ukraine",
+        "Germany"
+      ],
+      "overview": [
+        "Nova Labs is building a collaborative analytics tool for small product teams. As a frontend developer you will own the main dashboard: from component architecture to performance and accessibility.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "1+ years of commercial React experience",
+        "TypeScript and modern tooling",
+        "Experience with REST / GraphQL APIs",
+        "Comfortable with code review and tests",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Remote-first",
+        "Flexible hours",
+        "Equity",
+        "Learning budget"
+      ]
+    },
+    {
+      "id": 16,
+      "title": "Go Backend Engineer",
+      "companyId": 1,
+      "workType": "Onsite",
+      "level": "Middle",
+      "stack": [
+        "Go",
+        "PostgreSQL"
+      ],
+      "salaryMin": 3500,
+      "salaryMax": 5000,
+      "hoursMin": 30,
+      "hoursMax": 40,
+      "hoursAvg": 35,
+      "postedAt": "2026-11-02",
+      "likes": 71,
+      "countries": [
+        "Ukraine"
+      ],
+      "overview": [
+        "Nova Labs is building a collaborative analytics tool for small product teams. As a Go backend engineer you will design the services behind the product and keep them fast and reliable.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "3+ years of commercial Go experience",
+        "Solid SQL and PostgreSQL",
+        "Experience with REST and gRPC APIs",
+        "Docker and CI pipelines",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Office in the city centre",
+        "Free lunches",
+        "Equity",
+        "Paid conferences"
+      ]
+    },
+    {
+      "id": 17,
+      "title": "Senior UI/UX Designer",
+      "companyId": 6,
+      "workType": "Remote",
+      "level": "Senior",
+      "stack": [
+        "Figma",
+        "Research"
+      ],
+      "salaryMin": 5500,
+      "salaryMax": 6750,
+      "hoursMin": 20,
+      "hoursMax": 30,
+      "hoursAvg": 25,
+      "postedAt": "2026-10-23",
+      "likes": 93,
+      "countries": [
+        "Ukraine",
+        "Germany",
+        "Portugal"
+      ],
+      "overview": [
+        "Startly is helping first-time founders plan and launch their products. As a UI/UX designer you will shape new features from user interviews to polished Figma prototypes.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "5+ years of commercial product design experience",
+        "A portfolio with shipped products",
+        "Design systems in Figma",
+        "User research and usability testing",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Remote-first",
+        "Flexible hours",
+        "Equity",
+        "Learning budget"
+      ]
+    },
+    {
+      "id": 18,
+      "title": "Junior QA Automation Engineer",
+      "companyId": 6,
+      "workType": "Hybrid",
+      "level": "Junior",
+      "stack": [
+        "Python",
+        "Selenium"
+      ],
+      "salaryMin": 1000,
+      "salaryMax": 1500,
+      "hoursMin": 20,
+      "hoursMax": 20,
+      "hoursAvg": 20,
+      "postedAt": "2026-10-25",
+      "likes": 88,
+      "countries": [
+        "Germany"
+      ],
+      "overview": [
+        "Startly is helping first-time founders plan and launch their products. As a QA automation engineer you will build and maintain the automated test suite for web and API.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "1+ years of commercial test automation experience",
+        "Python or TypeScript for tests",
+        "Selenium or Playwright",
+        "Testing REST APIs",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Hybrid schedule",
+        "Flexible hours",
+        "Learning budget",
+        "Health insurance"
+      ]
+    },
+    {
+      "id": 19,
+      "title": "Junior DevOps Engineer",
+      "companyId": 6,
+      "workType": "Onsite",
+      "level": "Junior",
+      "stack": [
+        "Kubernetes",
+        "AWS"
+      ],
+      "salaryMin": 1250,
+      "salaryMax": 1750,
+      "hoursMin": 20,
+      "hoursMax": 20,
+      "hoursAvg": 20,
+      "postedAt": "2026-10-30",
+      "likes": 64,
+      "countries": [
+        "Poland"
+      ],
+      "overview": [
+        "Startly is helping first-time founders plan and launch their products. As a DevOps engineer you will run the infrastructure and make releases fast and safe.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "1+ years of commercial DevOps experience",
+        "Kubernetes in production",
+        "Terraform or another IaC tool",
+        "Monitoring with Prometheus and Grafana",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Office in the city centre",
+        "Free lunches",
+        "Equity",
+        "Learning budget"
+      ]
+    },
+    {
+      "id": 20,
+      "title": "Senior Product Manager",
+      "companyId": 6,
+      "workType": "Remote",
+      "level": "Senior",
+      "stack": [
+        "Roadmap",
+        "Analytics"
+      ],
+      "salaryMin": 4750,
+      "salaryMax": 6250,
+      "hoursMin": 20,
+      "hoursMax": 30,
+      "hoursAvg": 25,
+      "postedAt": "2026-10-20",
+      "likes": 117,
+      "countries": [
+        "Ukraine",
+        "Poland",
+        "Portugal"
+      ],
+      "overview": [
+        "Startly is helping first-time founders plan and launch their products. As a product manager you will decide what the team builds next and measure whether it worked.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "5+ years of commercial product management experience",
+        "Product discovery and roadmapping",
+        "Working with analytics and experiments",
+        "Clear written communication",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Remote-first",
+        "Flexible hours",
+        "Learning budget",
+        "Paid conferences"
+      ]
+    },
+    {
+      "id": 21,
+      "title": "Python Developer",
       "companyId": 2,
-      "location": "Hybrid",
-      "salary": 3500,
-      "tags": [
-        "node",
-        "db"
+      "workType": "Remote",
+      "level": "Middle",
+      "stack": [
+        "Python",
+        "Django"
       ],
-      "date": "2025-08-30"
+      "salaryMin": 3750,
+      "salaryMax": 4750,
+      "hoursMin": 10,
+      "hoursMax": 15,
+      "hoursAvg": 12.5,
+      "postedAt": "2026-11-17",
+      "likes": 113,
+      "countries": [
+        "Portugal",
+        "Ukraine"
+      ],
+      "overview": [
+        "Kyiv Cloud is running a managed cloud platform for Ukrainian businesses. As a Python developer you will build backend features and data pipelines in Python.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "3+ years of commercial Python experience",
+        "Django or FastAPI",
+        "Solid SQL",
+        "Writing tests with pytest",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Remote-first",
+        "Flexible hours",
+        "Equity",
+        "Learning budget"
+      ]
+    },
+    {
+      "id": 22,
+      "title": "Senior Java Engineer",
+      "companyId": 6,
+      "workType": "Hybrid",
+      "level": "Senior",
+      "stack": [
+        "Java",
+        "Spring"
+      ],
+      "salaryMin": 5000,
+      "salaryMax": 6500,
+      "hoursMin": 20,
+      "hoursMax": 20,
+      "hoursAvg": 20,
+      "postedAt": "2026-11-25",
+      "likes": 49,
+      "countries": [
+        "Poland"
+      ],
+      "overview": [
+        "Startly is helping first-time founders plan and launch their products. As a Java engineer you will develop and scale the core services of the platform.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "5+ years of commercial Java experience",
+        "Spring Boot",
+        "Messaging with Kafka or RabbitMQ",
+        "Clean code and code review",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Hybrid schedule",
+        "Flexible hours",
+        "Equity",
+        "Learning budget"
+      ]
+    },
+    {
+      "id": 23,
+      "title": "Senior Full-stack Developer",
+      "companyId": 2,
+      "workType": "Hybrid",
+      "level": "Senior",
+      "stack": [
+        "React",
+        "Node.js"
+      ],
+      "salaryMin": 5750,
+      "salaryMax": 7500,
+      "hoursMin": 35,
+      "hoursMax": 40,
+      "hoursAvg": 37.5,
+      "postedAt": "2026-11-14",
+      "likes": 25,
+      "countries": [
+        "Ukraine"
+      ],
+      "overview": [
+        "Kyiv Cloud is running a managed cloud platform for Ukrainian businesses. As a full-stack developer you will ship features end to end, from the database to the interface.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "5+ years of commercial web development experience",
+        "React and TypeScript",
+        "Node.js and PostgreSQL",
+        "Comfortable with code review and tests",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Hybrid schedule",
+        "Flexible hours",
+        "Equity",
+        "Sport compensation"
+      ]
+    },
+    {
+      "id": 24,
+      "title": "Junior Node.js Backend Developer",
+      "companyId": 8,
+      "workType": "Hybrid",
+      "level": "Junior",
+      "stack": [
+        "Node.js",
+        "AWS"
+      ],
+      "salaryMin": 1500,
+      "salaryMax": 2500,
+      "hoursMin": 30,
+      "hoursMax": 40,
+      "hoursAvg": 35,
+      "postedAt": "2026-11-30",
+      "likes": 31,
+      "countries": [
+        "Ukraine"
+      ],
+      "overview": [
+        "Greenbyte is measuring the energy use of buildings in real time. As a Node.js backend developer you will build the APIs and integrations the product relies on.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "1+ years of commercial Node.js experience",
+        "TypeScript on the server",
+        "REST API design",
+        "AWS Lambda or containers",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Hybrid schedule",
+        "Flexible hours",
+        "Learning budget",
+        "Health insurance"
+      ]
+    },
+    {
+      "id": 25,
+      "title": "Data Analyst",
+      "companyId": 4,
+      "workType": "Onsite",
+      "level": "Middle",
+      "stack": [
+        "SQL",
+        "Python"
+      ],
+      "salaryMin": 3000,
+      "salaryMax": 3500,
+      "hoursMin": 30,
+      "hoursMax": 40,
+      "hoursAvg": 35,
+      "postedAt": "2026-10-21",
+      "likes": 34,
+      "countries": [
+        "Ukraine"
+      ],
+      "overview": [
+        "TestHive is testing fintech and e-commerce products for clients in the EU. As a data analyst you will find answers in product data and share them with the team.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "3+ years of commercial analytics experience",
+        "Advanced SQL",
+        "Python for analysis",
+        "Dashboards in Looker or Metabase",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Office in the city centre",
+        "Free lunches",
+        "Equity",
+        "Paid conferences"
+      ]
+    },
+    {
+      "id": 26,
+      "title": "Junior Vue.js Developer",
+      "companyId": 2,
+      "workType": "Onsite",
+      "level": "Junior",
+      "stack": [
+        "Vue",
+        "TypeScript"
+      ],
+      "salaryMin": 1250,
+      "salaryMax": 2500,
+      "hoursMin": 20,
+      "hoursMax": 30,
+      "hoursAvg": 25,
+      "postedAt": "2026-11-15",
+      "likes": 18,
+      "countries": [
+        "Poland"
+      ],
+      "overview": [
+        "Kyiv Cloud is running a managed cloud platform for Ukrainian businesses. As a Vue.js developer you will build the customer-facing web app with Vue and TypeScript.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "1+ years of commercial Vue experience",
+        "Vue 3 and Pinia",
+        "TypeScript and modern tooling",
+        "Accessible, responsive layouts",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Office in the city centre",
+        "Free lunches",
+        "Health insurance",
+        "Paid conferences"
+      ]
+    },
+    {
+      "id": 27,
+      "title": "Mobile Developer (Flutter)",
+      "companyId": 6,
+      "workType": "Onsite",
+      "level": "Middle",
+      "stack": [
+        "Flutter",
+        "Dart"
+      ],
+      "salaryMin": 2500,
+      "salaryMax": 3750,
+      "hoursMin": 30,
+      "hoursMax": 40,
+      "hoursAvg": 35,
+      "postedAt": "2026-11-18",
+      "likes": 86,
+      "countries": [
+        "Germany"
+      ],
+      "overview": [
+        "Startly is helping first-time founders plan and launch their products. As a Flutter developer you will build the mobile app for iOS and Android from one codebase.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "3+ years of commercial Flutter experience",
+        "Flutter and Dart",
+        "Publishing to the App Store and Google Play",
+        "State management with Bloc or Riverpod",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Office in the city centre",
+        "Free lunches",
+        "Equity",
+        "Paid conferences"
+      ]
+    },
+    {
+      "id": 28,
+      "title": "Product Designer",
+      "companyId": 4,
+      "workType": "Remote",
+      "level": "Middle",
+      "stack": [
+        "Figma",
+        "Prototyping"
+      ],
+      "salaryMin": 2500,
+      "salaryMax": 4000,
+      "hoursMin": 20,
+      "hoursMax": 20,
+      "hoursAvg": 20,
+      "postedAt": "2026-10-22",
+      "likes": 48,
+      "countries": [
+        "Ukraine",
+        "United Kingdom",
+        "Portugal"
+      ],
+      "overview": [
+        "TestHive is testing fintech and e-commerce products for clients in the EU. As a product designer you will design flows that make complex data easy to read.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "3+ years of commercial product design experience",
+        "A portfolio with web apps",
+        "Prototyping and handoff in Figma",
+        "Working closely with developers",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Remote-first",
+        "Flexible hours",
+        "Equity",
+        "Health insurance"
+      ]
+    },
+    {
+      "id": 29,
+      "title": "Senior Frontend Developer (React)",
+      "companyId": 4,
+      "workType": "Onsite",
+      "level": "Senior",
+      "stack": [
+        "React",
+        "TypeScript"
+      ],
+      "salaryMin": 6000,
+      "salaryMax": 8000,
+      "hoursMin": 35,
+      "hoursMax": 40,
+      "hoursAvg": 37.5,
+      "postedAt": "2026-11-16",
+      "likes": 85,
+      "countries": [
+        "Germany"
+      ],
+      "overview": [
+        "TestHive is testing fintech and e-commerce products for clients in the EU. As a frontend developer you will own the main dashboard: from component architecture to performance and accessibility.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "5+ years of commercial React experience",
+        "TypeScript and modern tooling",
+        "Experience with REST / GraphQL APIs",
+        "Comfortable with code review and tests",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Office in the city centre",
+        "Free lunches",
+        "Equity",
+        "Health insurance"
+      ]
+    },
+    {
+      "id": 30,
+      "title": "Go Backend Engineer",
+      "companyId": 5,
+      "workType": "Remote",
+      "level": "Middle",
+      "stack": [
+        "Go",
+        "PostgreSQL"
+      ],
+      "salaryMin": 3000,
+      "salaryMax": 4000,
+      "hoursMin": 30,
+      "hoursMax": 40,
+      "hoursAvg": 35,
+      "postedAt": "2026-10-22",
+      "likes": 50,
+      "countries": [
+        "Ukraine",
+        "United Kingdom"
+      ],
+      "overview": [
+        "Cloudway is making deployments boring for hundreds of engineering teams. As a Go backend engineer you will design the services behind the product and keep them fast and reliable.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "3+ years of commercial Go experience",
+        "Solid SQL and PostgreSQL",
+        "Experience with REST and gRPC APIs",
+        "Docker and CI pipelines",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Remote-first",
+        "Flexible hours",
+        "Equity",
+        "Learning budget"
+      ]
+    },
+    {
+      "id": 31,
+      "title": "Junior UI/UX Designer",
+      "companyId": 7,
+      "workType": "Onsite",
+      "level": "Junior",
+      "stack": [
+        "Figma",
+        "Research"
+      ],
+      "salaryMin": 1000,
+      "salaryMax": 1500,
+      "hoursMin": 30,
+      "hoursMax": 40,
+      "hoursAvg": 35,
+      "postedAt": "2026-11-02",
+      "likes": 36,
+      "countries": [
+        "Ukraine"
+      ],
+      "overview": [
+        "Datalane is turning logistics data into daily decisions for retailers. As a UI/UX designer you will shape new features from user interviews to polished Figma prototypes.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "1+ years of commercial product design experience",
+        "A portfolio with shipped products",
+        "Design systems in Figma",
+        "User research and usability testing",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Office in the city centre",
+        "Free lunches",
+        "Learning budget",
+        "Paid conferences"
+      ]
+    },
+    {
+      "id": 32,
+      "title": "Senior QA Automation Engineer",
+      "companyId": 7,
+      "workType": "Remote",
+      "level": "Senior",
+      "stack": [
+        "Python",
+        "Selenium"
+      ],
+      "salaryMin": 5000,
+      "salaryMax": 6000,
+      "hoursMin": 10,
+      "hoursMax": 15,
+      "hoursAvg": 12.5,
+      "postedAt": "2026-10-24",
+      "likes": 17,
+      "countries": [
+        "Ukraine",
+        "Germany",
+        "United Kingdom",
+        "Portugal"
+      ],
+      "overview": [
+        "Datalane is turning logistics data into daily decisions for retailers. As a QA automation engineer you will build and maintain the automated test suite for web and API.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "5+ years of commercial test automation experience",
+        "Python or TypeScript for tests",
+        "Selenium or Playwright",
+        "Testing REST APIs",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Remote-first",
+        "Flexible hours",
+        "Sport compensation"
+      ]
+    },
+    {
+      "id": 33,
+      "title": "Senior DevOps Engineer",
+      "companyId": 4,
+      "workType": "Hybrid",
+      "level": "Senior",
+      "stack": [
+        "Kubernetes",
+        "AWS"
+      ],
+      "salaryMin": 4750,
+      "salaryMax": 5500,
+      "hoursMin": 10,
+      "hoursMax": 15,
+      "hoursAvg": 12.5,
+      "postedAt": "2026-11-06",
+      "likes": 57,
+      "countries": [
+        "Ukraine"
+      ],
+      "overview": [
+        "TestHive is testing fintech and e-commerce products for clients in the EU. As a DevOps engineer you will run the infrastructure and make releases fast and safe.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "5+ years of commercial DevOps experience",
+        "Kubernetes in production",
+        "Terraform or another IaC tool",
+        "Monitoring with Prometheus and Grafana",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Hybrid schedule",
+        "Flexible hours",
+        "Learning budget"
+      ]
+    },
+    {
+      "id": 34,
+      "title": "Junior Product Manager",
+      "companyId": 3,
+      "workType": "Remote",
+      "level": "Junior",
+      "stack": [
+        "Roadmap",
+        "Analytics"
+      ],
+      "salaryMin": 2000,
+      "salaryMax": 3500,
+      "hoursMin": 35,
+      "hoursMax": 40,
+      "hoursAvg": 37.5,
+      "postedAt": "2026-11-27",
+      "likes": 14,
+      "countries": [
+        "Ukraine",
+        "Poland",
+        "United Kingdom",
+        "Portugal"
+      ],
+      "overview": [
+        "Pixelforge is designing and building websites and apps for European startups. As a product manager you will decide what the team builds next and measure whether it worked.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "1+ years of commercial product management experience",
+        "Product discovery and roadmapping",
+        "Working with analytics and experiments",
+        "Clear written communication",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Remote-first",
+        "Flexible hours",
+        "Equity",
+        "Health insurance"
+      ]
+    },
+    {
+      "id": 35,
+      "title": "Python Developer",
+      "companyId": 6,
+      "workType": "Hybrid",
+      "level": "Middle",
+      "stack": [
+        "Python",
+        "Django"
+      ],
+      "salaryMin": 2500,
+      "salaryMax": 4250,
+      "hoursMin": 20,
+      "hoursMax": 30,
+      "hoursAvg": 25,
+      "postedAt": "2026-12-02",
+      "likes": 15,
+      "countries": [
+        "Germany"
+      ],
+      "overview": [
+        "Startly is helping first-time founders plan and launch their products. As a Python developer you will build backend features and data pipelines in Python.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "3+ years of commercial Python experience",
+        "Django or FastAPI",
+        "Solid SQL",
+        "Writing tests with pytest",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Hybrid schedule",
+        "Flexible hours",
+        "Equity",
+        "Learning budget"
+      ]
+    },
+    {
+      "id": 36,
+      "title": "Java Engineer",
+      "companyId": 8,
+      "workType": "Onsite",
+      "level": "Middle",
+      "stack": [
+        "Java",
+        "Spring"
+      ],
+      "salaryMin": 4000,
+      "salaryMax": 5750,
+      "hoursMin": 30,
+      "hoursMax": 40,
+      "hoursAvg": 35,
+      "postedAt": "2026-11-19",
+      "likes": 54,
+      "countries": [
+        "Ukraine"
+      ],
+      "overview": [
+        "Greenbyte is measuring the energy use of buildings in real time. As a Java engineer you will develop and scale the core services of the platform.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "3+ years of commercial Java experience",
+        "Spring Boot",
+        "Messaging with Kafka or RabbitMQ",
+        "Clean code and code review",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Office in the city centre",
+        "Free lunches",
+        "Learning budget",
+        "Paid conferences"
+      ]
+    },
+    {
+      "id": 37,
+      "title": "Junior Full-stack Developer",
+      "companyId": 2,
+      "workType": "Hybrid",
+      "level": "Junior",
+      "stack": [
+        "React",
+        "Node.js"
+      ],
+      "salaryMin": 1250,
+      "salaryMax": 2750,
+      "hoursMin": 20,
+      "hoursMax": 20,
+      "hoursAvg": 20,
+      "postedAt": "2026-10-29",
+      "likes": 33,
+      "countries": [
+        "Ukraine"
+      ],
+      "overview": [
+        "Kyiv Cloud is running a managed cloud platform for Ukrainian businesses. As a full-stack developer you will ship features end to end, from the database to the interface.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "1+ years of commercial web development experience",
+        "React and TypeScript",
+        "Node.js and PostgreSQL",
+        "Comfortable with code review and tests",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Hybrid schedule",
+        "Flexible hours",
+        "Equity",
+        "Learning budget"
+      ]
+    },
+    {
+      "id": 38,
+      "title": "Junior Node.js Backend Developer",
+      "companyId": 7,
+      "workType": "Hybrid",
+      "level": "Junior",
+      "stack": [
+        "Node.js",
+        "AWS"
+      ],
+      "salaryMin": 1250,
+      "salaryMax": 3000,
+      "hoursMin": 40,
+      "hoursMax": 40,
+      "hoursAvg": 40,
+      "postedAt": "2026-10-25",
+      "likes": 96,
+      "countries": [
+        "Poland"
+      ],
+      "overview": [
+        "Datalane is turning logistics data into daily decisions for retailers. As a Node.js backend developer you will build the APIs and integrations the product relies on.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "1+ years of commercial Node.js experience",
+        "TypeScript on the server",
+        "REST API design",
+        "AWS Lambda or containers",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Hybrid schedule",
+        "Flexible hours",
+        "Equity",
+        "Learning budget"
+      ]
+    },
+    {
+      "id": 39,
+      "title": "Junior Data Analyst",
+      "companyId": 1,
+      "workType": "Hybrid",
+      "level": "Junior",
+      "stack": [
+        "SQL",
+        "Python"
+      ],
+      "salaryMin": 1500,
+      "salaryMax": 3250,
+      "hoursMin": 35,
+      "hoursMax": 40,
+      "hoursAvg": 37.5,
+      "postedAt": "2026-11-24",
+      "likes": 24,
+      "countries": [
+        "Ukraine"
+      ],
+      "overview": [
+        "Nova Labs is building a collaborative analytics tool for small product teams. As a data analyst you will find answers in product data and share them with the team.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "1+ years of commercial analytics experience",
+        "Advanced SQL",
+        "Python for analysis",
+        "Dashboards in Looker or Metabase",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Hybrid schedule",
+        "Flexible hours",
+        "Health insurance",
+        "Paid conferences"
+      ]
+    },
+    {
+      "id": 40,
+      "title": "Vue.js Developer",
+      "companyId": 2,
+      "workType": "Onsite",
+      "level": "Middle",
+      "stack": [
+        "Vue",
+        "TypeScript"
+      ],
+      "salaryMin": 2500,
+      "salaryMax": 4250,
+      "hoursMin": 20,
+      "hoursMax": 30,
+      "hoursAvg": 25,
+      "postedAt": "2026-12-04",
+      "likes": 107,
+      "countries": [
+        "Ukraine"
+      ],
+      "overview": [
+        "Kyiv Cloud is running a managed cloud platform for Ukrainian businesses. As a Vue.js developer you will build the customer-facing web app with Vue and TypeScript.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "3+ years of commercial Vue experience",
+        "Vue 3 and Pinia",
+        "TypeScript and modern tooling",
+        "Accessible, responsive layouts",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Office in the city centre",
+        "Free lunches",
+        "Learning budget"
+      ]
+    },
+    {
+      "id": 41,
+      "title": "Junior Mobile Developer (Flutter)",
+      "companyId": 8,
+      "workType": "Hybrid",
+      "level": "Junior",
+      "stack": [
+        "Flutter",
+        "Dart"
+      ],
+      "salaryMin": 2000,
+      "salaryMax": 3750,
+      "hoursMin": 30,
+      "hoursMax": 40,
+      "hoursAvg": 35,
+      "postedAt": "2026-12-02",
+      "likes": 39,
+      "countries": [
+        "Germany"
+      ],
+      "overview": [
+        "Greenbyte is measuring the energy use of buildings in real time. As a Flutter developer you will build the mobile app for iOS and Android from one codebase.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "1+ years of commercial Flutter experience",
+        "Flutter and Dart",
+        "Publishing to the App Store and Google Play",
+        "State management with Bloc or Riverpod",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Hybrid schedule",
+        "Flexible hours",
+        "Learning budget",
+        "Health insurance"
+      ]
+    },
+    {
+      "id": 42,
+      "title": "Junior Product Designer",
+      "companyId": 8,
+      "workType": "Hybrid",
+      "level": "Junior",
+      "stack": [
+        "Figma",
+        "Prototyping"
+      ],
+      "salaryMin": 2000,
+      "salaryMax": 3250,
+      "hoursMin": 20,
+      "hoursMax": 30,
+      "hoursAvg": 25,
+      "postedAt": "2026-11-18",
+      "likes": 13,
+      "countries": [
+        "Germany"
+      ],
+      "overview": [
+        "Greenbyte is measuring the energy use of buildings in real time. As a product designer you will design flows that make complex data easy to read.",
+        "You will join a small cross-functional team, ship every week and take part in planning and reviews."
+      ],
+      "requirements": [
+        "1+ years of commercial product design experience",
+        "A portfolio with web apps",
+        "Prototyping and handoff in Figma",
+        "Working closely with developers",
+        "English B1 or higher"
+      ],
+      "benefits": [
+        "Hybrid schedule",
+        "Flexible hours",
+        "Equity",
+        "Learning budget"
+      ]
     }
   ],
-  "t9_companies": [
+  "companies": [
     {
       "id": 1,
-      "name": "Startly"
+      "name": "Nova Labs",
+      "logo": "nova-labs",
+      "tone": "dark",
+      "type": "Product startup",
+      "size": "25–50 people",
+      "about": "A product startup from Kyiv that helps small teams understand their users. Remote-first since day one, with a small office for in-person workshops.",
+      "openRoles": 5
     },
     {
       "id": 2,
-      "name": "TechNova"
-    }
-  ],
-  "t9_applications": [
-    {
-      "id": 1,
-      "jobId": 1,
-      "name": "Jane",
-      "email": "jane@example.com",
-      "cvUrl": "#",
-      "date": "2025-09-01"
-    }
-  ],
-  "t10_recipes": [
-    {
-      "id": 1,
-      "title": "Pasta Primavera",
-      "time": 25,
-      "calories": 520,
-      "tagIds": [
-        1
-      ],
-      "date": "2025-08-10"
-    },
-    {
-      "id": 2,
-      "title": "Chicken Salad",
-      "time": 15,
-      "calories": 320,
-      "tagIds": [
-        2
-      ],
-      "date": "2025-08-11"
-    }
-  ],
-  "t10_ingredients": [
-    {
-      "id": 1,
-      "name": "Pasta"
-    },
-    {
-      "id": 2,
-      "name": "Chicken"
+      "name": "Kyiv Cloud",
+      "logo": "kyiv-cloud",
+      "tone": "light",
+      "type": "Cloud infrastructure",
+      "size": "50–100 people",
+      "about": "A cloud provider with data centres in Kyiv and Lviv. The team builds the control panel, billing and the automation behind it.",
+      "openRoles": 6
     },
     {
       "id": 3,
-      "name": "Tomato"
-    }
-  ],
-  "t10_tags": [
-    {
-      "id": 1,
-      "name": "vegetarian"
+      "name": "Pixelforge",
+      "logo": "pixelforge",
+      "tone": "gray",
+      "type": "Design studio",
+      "size": "10–25 people",
+      "about": "A small studio that takes products from the first sketch to release. Designers and developers work in the same squads.",
+      "openRoles": 3
     },
     {
-      "id": 2,
-      "name": "keto"
+      "id": 4,
+      "name": "TestHive",
+      "logo": null,
+      "tone": "dark",
+      "type": "QA services",
+      "size": "25–50 people",
+      "about": "A QA company that builds test automation for its clients and keeps release pipelines green.",
+      "openRoles": 6
+    },
+    {
+      "id": 5,
+      "name": "Cloudway",
+      "logo": "cloudway",
+      "tone": "light",
+      "type": "DevOps platform",
+      "size": "50–100 people",
+      "about": "A DevOps platform that turns a repository into a running service in minutes. Most of the team works remotely.",
+      "openRoles": 5
+    },
+    {
+      "id": 6,
+      "name": "Startly",
+      "logo": null,
+      "tone": "gray",
+      "type": "Product startup",
+      "size": "10–25 people",
+      "about": "An early-stage startup with a planning tool for founders. Small team, short feedback loops and real ownership.",
+      "openRoles": 8
+    },
+    {
+      "id": 7,
+      "name": "Datalane",
+      "logo": null,
+      "tone": "dark",
+      "type": "Data analytics",
+      "size": "25–50 people",
+      "about": "An analytics company that builds dashboards and forecasts for retail and logistics clients.",
+      "openRoles": 4
+    },
+    {
+      "id": 8,
+      "name": "Greenbyte",
+      "logo": null,
+      "tone": "light",
+      "type": "Climate tech",
+      "size": "10–25 people",
+      "about": "A climate-tech startup that connects building sensors to a simple web app for facility managers.",
+      "openRoles": 5
     }
   ],
-  "t10_favorites": [
-    {
-      "id": 1,
-      "recipeId": 2,
-      "userId": 1,
-      "date": "2025-08-12"
-    }
-  ]
+  "applications": []
 }

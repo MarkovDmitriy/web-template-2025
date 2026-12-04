@@ -1,11 +1,30 @@
-import { readdirSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import { ViteEjsPlugin } from "vite-plugin-ejs";
-import { jobs } from "./src/data/jobs.js";
-import { companies, companyByName } from "./src/data/companies.js";
 
 const root = resolve(import.meta.dirname, "src");
+
+// The static pages are rendered from the json-server data (api/db.json) at build time.
+// The shape below is what the EJS templates expect: a company name and a "posted" label.
+const db = JSON.parse(readFileSync(resolve(import.meta.dirname, "api/db.json"), "utf8"));
+const companies = db.companies;
+const companyById = Object.fromEntries(companies.map((company) => [company.id, company]));
+const companyByName = Object.fromEntries(companies.map((company) => [company.name, company]));
+
+function postedLabel(date) {
+  const days = Math.floor((Date.now() - Date.parse(date)) / 86_400_000);
+  if (days < 1) {
+    return "Today";
+  }
+  if (days < 7) {
+    return days === 1 ? "Yesterday" : `${days} days ago`;
+  }
+  const weeks = Math.floor(days / 7);
+  return weeks === 1 ? "1 week ago" : `${weeks} weeks ago`;
+}
+
+const jobs = db.jobs.map((job) => ({ ...job, company: companyById[job.companyId].name, posted: postedLabel(job.postedAt) }));
 
 // Static hosts such as GitHub Pages answer a POST with 405, so forms fall back to GET there.
 // The deploy workflow sets STATIC_HOSTING=true; dev, preview and real servers keep POST.
